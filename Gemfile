@@ -94,7 +94,7 @@ group :development, :test do
   gem 'rubocop-rails-omakase', '~> 1.0.0', require: false
 
   # Helps to kill N+1 queries and unused eager loading
-  gem 'bullet', '~> 8.0.0'
+  gem 'bullet', '~> 8.0.8'
 
   # Adds step-by-step debugging and stack navigation capabilities to pry using byebug.
   gem 'pry-byebug', '~> 3.10.1'
