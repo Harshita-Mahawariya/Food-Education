@@ -78,7 +78,7 @@ group :test do
   gem 'database_cleaner-active_record', '~> 2.0'
   gem 'rails-controller-testing'
   gem 'selenium-webdriver', '~> 4.27.0'
-  gem 'shoulda-matchers', '~> 5.0'
+  gem 'shoulda-matchers', '~> 6.5'
   gem 'simplecov', '~> 0.22.0', require: false
 end
 
