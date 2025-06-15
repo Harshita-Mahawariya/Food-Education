@@ -97,7 +97,7 @@ group :development, :test do
   gem 'bullet', '~> 8.0.0'
 
   # Adds step-by-step debugging and stack navigation capabilities to pry using byebug.
-  gem 'pry-byebug', '~> 3.10.1'
+  gem 'pry-byebug', '~> 3.11.0'
   # # Static code analyzer and formatter for Ruby
   # gem "rubocop", "~> 1.62.0"
 
