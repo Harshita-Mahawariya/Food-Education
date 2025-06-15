@@ -1,0 +1,21 @@
+<%= reservation_detail(t('reservations.class_name'), class_name) %>
+<%= reservation_detail(t('reservations.category'), category) %>
+<%= reservation_detail(t('reservations.class_type'), class_type) %>
+<%= reservation_detail(t('reservations.duration'), duration) %>
+<%= form_with url: class_information_edit_admins_reservations_path, method: :put, data: { turbo: false } do |f| %>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :total_classes, t("reservations.total_num_of_classes"), class: "fw-semibold fs-6 mb-2" %>
+    <%= f.select :total_classes, (class_count_setting.min_range..class_count_setting.max_range).map { |count| [count.to_s, count.to_s] }, { include_blank: false, selected: booking_request.classes_count.to_s }, { class: "form-select" } %>
+  </div>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :total_people, t("reservations.total_people"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :total_people, value: total_people, class: "form-control", placeholder: t("reservations.total_people"), maxlength: 100 %>
+  </div>
+  <%= f.hidden_field :id, value: booking_request&.id %>
+  <div class="d-flex justify-content-end mt-20 pt-3">
+    <div class="mt-17">
+      <%= link_to t('cancel'), admins_reservations_path, class: 'btn btn-light me-5' %>
+      <%= f.submit t('reservations.update'), class: 'btn btn-primary', id: 'submit_button', data: { timesetting_target: 'submitButton' } %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,73 @@
+<div class="row p-3">
+  <div class="fv-row col-md-6">
+    <%= f.label :category_code, t("m_categories.category_code"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.number_field :category_code, value: m_category.category_code, class: "form-control", placeholder: t("m_categories.category_code"), data: { "category-form-validation-target": "category_code" }, min: 1, max: 999999 %>
+    <div class="text-danger"><%= display_error_messages(m_category.errors, [:category_code]) %></div>
+  </div>
+  <div class="fv-row col-md-6">
+    <%= f.label :category_name, t("m_categories.category_name"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :category_name, value: m_category.category_name, class: "form-control", placeholder: t("m_categories.category_name"), data: { "category-form-validation-target": "category_name" }, maxlength: 100 %>
+    <div class="text-danger"><%= display_error_messages(m_category.errors, [:category_name]) %></div>
+  </div>
+</div>
+<div class="form-group row p-3">
+  <div class="fv-row col-md-6">
+    <%= f.label :subtitle, t("m_categories.subtitle"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :subtitle, value: m_category.subtitle, class: "form-control", placeholder: t("m_categories.subtitle"), data: { "category-form-validation-target": "subtitle"}, maxlength: 200 %>
+    <div class="text-danger"><%= display_error_messages(m_category.errors, [:subtitle]) %></div>
+  </div>
+  <div class="fv-row col-md-6">
+    <%= f.label :priority, t("m_categories.priority"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.number_field :priority, value: m_category.priority , class: "form-control", placeholder: t("m_categories.priority"), data: { "category-form-validation-target": "priority" } , min: 1, max: 99 %>
+    <div class="text-danger"><%= display_error_messages(m_category.errors, [:priority]) %></div>
+  </div>
+</div>
+<div class="row p-3">
+  <div class="fv-row col-md-12">
+    <%= f.label :other_comments, t("m_categories.other_comments"), class: "fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :other_comments, value: m_category.other_comments, class: "form-control", placeholder: t("m_categories.other_comments"), value: m_category.other_comments, data: { "category-form-validation-target": "other_comments" }, maxlength: 100 %>
+  </div>
+</div>
+<div class="row p-3">
+  <div class="fv-row col-md-6">
+    <%= f.label :banner_image, t("m_categories.banner_image"), class: "fw-semibold fs-6 mb-2" %>
+    <%= f.file_field :banner_image, accept: "image/png", class: "form-control",
+        data: { "category-form-validation-target": "imageInput", action: "change->category-form-validation#previewImage" } %>
+    <div class="text-danger"><%= display_error_messages(m_category.errors, [:banner_image]) %></div>
+  </div>
+  <div class="fv-row col-md-6">
+    <%= f.label :status, t("m_categories.status"), class: "fw-semibold fs-6 mb-2" %>
+    <%= f.select :status, [[t("m_categories.public"), false], [t("m_categories.private"), true]], {selected: m_category.status.presence || false }, { class: "form-select", data: { "category-form-validation-target": "status" }} %>
+  </div>
+</div>
+<!-- Image Preview Wrapper (Harshita - 13-02-2025) -->
+<div class="row mt-1 ms-8">
+  <%= f.hidden_field :remove_banner_image, value: "false", data: { "category-form-validation-target": "removeImageInput" } %>
+  <div class="position-relative d-inline-block">
+    <% if m_category.persisted? && m_category.banner_image.attached? %>
+      <!-- Banner image preview on edit form which user has saved at the time of create (Harshita - 13-02-2025) -->
+      <img src="<%= url_for(m_category.banner_image) %>"
+          class="mt-2 border border-radius-15px"
+          data-category-form-validation-target="imagePreview"
+          width="200" height="200">
+      <!-- Banner image remove button on edit form will remove the already saved image from DB (Harshita - 13-02-2025) -->
+      <button type="button" class="btn p-0 border-0 bg-transparent position-absolute top-0 start-0 translate-middle"
+              data-category-form-validation-target="removeImageButton"
+              data-action="click->category-form-validation#removeImage">
+        <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+      </button>
+    <% else %>
+      <!-- Banner image preview on new and edit form (Harshita - 13-02-2025) -->
+      <img src="" class="d-none mt-2 border border-radius-15px"
+          data-category-form-validation-target="imagePreview"
+          width="200" height="200">
+      <!-- Banner image remove button on new form will remove the image from upload (Harshita - 13-02-2025) -->
+      <button type="button" class="btn p-0 border-0 bg-transparent position-absolute top-0 start-0 translate-middle d-none"
+              data-category-form-validation-target="removeImageButton"
+              data-action="click->category-form-validation#removeImage">
+        <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+      </button>
+    <% end %>
+  </div>
+</div>
+<!-- Image Preview Wrapper End (Harshita - 13-02-2025) -->

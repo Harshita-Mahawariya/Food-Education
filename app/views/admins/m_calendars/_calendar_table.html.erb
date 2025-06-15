@@ -1,0 +1,46 @@
+<%= turbo_frame_tag "calendar_table" do %>
+  <div data-controller="kt-datatable" class="table-responsive">
+    <table
+      id="kt_datatable_zero_configuration"
+      class="custom-table table table-sm table-hover align-middle table-row-dashed fs-6 gy-3 table-layout-fixed"
+      data-kt-datatable-target="table">
+
+      <thead>
+        <!-- User Name Header Row -->
+        <tr class="text-start text-gray-400 fs-7 fw-bold text-uppercase gs-0">
+          <th class="border-gray-100"><%= t('admins.m_calendars.date') %></th>
+          <% m_users.each do |user| %>
+            <th class="border-gray-100 bg-white text-black text-center p-4" colspan="2">
+              <div class="border-solid-black p-1">
+                <%= user.fullname %>
+              </div>
+            </th>
+          <% end %>
+        </tr>
+
+        <!-- AM/PM Header Row -->
+        <tr>
+          <th class="fs-6 text-center">MM/DD</th>
+          <% m_users.each do |user| %>
+            <th class="fs-6 text-center"><%= t('admins.m_calendars.am') %></th>
+            <th class="fs-6 text-center"><%= t('admins.m_calendars.pm') %></th>
+          <% end %>
+        </tr>
+      </thead>
+
+      <tbody class="text-gray-600 fw-semibold">
+        <% if calendar_listing %>
+          <%= render 'calendar_data', calendar_data: calendar_data, m_users: m_users %>
+        <% elsif create_calendar %>
+          <% date_range.each do |date| %>
+            <%= render 'schedule_row', user_data: nil, date: date, m_users: m_users %>
+          <% end %>
+        <% elsif edit_calendar %>
+          <% calendar_data.each do |date, user_data| %>
+            <%= render 'schedule_row', user_data: user_data, date: date, m_users: m_users %>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

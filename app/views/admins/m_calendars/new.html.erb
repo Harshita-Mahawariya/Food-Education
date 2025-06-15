@@ -1,0 +1,15 @@
+<%= render 'layout/shared/common_layout', title: t("admins.m_calendars.create") do %>
+  <div class="card pt-5">
+    <%= form_with(model: @m_calendar, url: admins_m_calendars_path, method: :post, data: { turbo: false }) do |f| %>
+      <div class="card-body py-4">
+        <%= turbo_frame_tag "calendar_table_frame" do %>
+          <%= render 'calendar_table', calendar_listing: false, create_calendar: true, edit_calendar: false, m_users: @m_users, date_range: @date_range, calendar_data: @calendar_data %>
+        <% end %>
+      </div>
+      <div class="card-footer border-0 pt-0 d-flex justify-content-end align-items-center">
+        <%= link_to t('cancel'), admins_m_calendars_path(month: @set_month), class: "btn btn-light me-5", data: {disable_with: t('please_wait')} %>
+        <button type="submit" class="btn btn-primary"> Submit </button>
+      </div>
+    <% end %>
+  </div>
+<% end %>

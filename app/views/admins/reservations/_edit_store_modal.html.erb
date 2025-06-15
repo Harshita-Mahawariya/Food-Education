@@ -1,0 +1,119 @@
+<div class="modal fade" id="editStoreModal" tabindex="-1" aria-labelledby="editStoreModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <!-- Close Button -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 p-3" data-bs-dismiss="modal" aria-label="Close"></button>
+      <!-- Modal Header -->
+      <div class="modal-header d-flex justify-content-between w-100">
+        <h5 class="modal-title">
+          <%= t('reservations.application_id') %>: <span id="modal-application-id-store"></span>
+        </h5>
+        <h5 class="modal-title text-center flex-grow-1">
+          <%= t('reservations.store_selection') %>
+        </h5>
+        <h5 class="modal-title text-end">
+          <span id="modal-school-name-store"></span>
+        </h5>
+      </div>
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="container-fluid">
+          <!-- School & Class Information (Full Width) -->
+          <div class="row mb-4">
+            <div class="col-12">
+              <h6 class="fw-bold"><%= t('reservations.school_info') %></h6>
+              <div class="row">
+                <div class="col-md-2 text-muted"><%= t('reservations.application_creation_date') %></div>
+                <div class="col-md-10">
+                  <p id="modal-application-date-store"></p>
+                </div>
+                <div class="col-md-2 text-muted"><%= t('reservations.school_names') %></div>
+                <div class="col-md-10">
+                  <p id="modal-schools-name-store"></p>
+                </div>
+                <div class="col-md-2 text-muted"><%= t('reservations.application_updation_date') %></div>
+                <div class="col-md-10">
+                  <p id="modal-application-update-date-store"></p>
+                </div>
+                <div class="col-md-2 text-muted"><%= t('reservations.status') %></div>
+                <div class="col-md-10 text-primary">
+                  <p id="modal-status-store"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Two Columns: Class Information (Left) & Slot Booking (Right) -->
+          <div class="row">
+            <!-- Class Information (Left, 4 Columns) -->
+            <div class="col-md-6">
+              <h6 class="fw-bold"><%= t('reservations.class_info') %></h6>
+              <div class="row">
+                <div class="col-md-4 text-muted"><%= t('reservations.class_name') %></div>
+                <div class="col-md-8">
+                  <p id="modal-class-name-store"></p>
+                </div>
+                <div class="col-md-4 text-muted"><%= t('reservations.category') %></div>
+                <div class="col-md-8">
+                  <p id="modal-category-store"></p>
+                </div>
+                <div class="col-md-4 text-muted"><%= t('reservations.class_type') %></div>
+                <div class="col-md-8">
+                  <p id="modal-type-store"></p>
+                </div>
+                <div class="col-md-4 text-muted"><%= t('reservations.duration') %></div>
+                <div class="col-md-8">
+                  <p id="modal-time-required-store"></p>
+                </div>
+                <div class="col-md-4 text-muted"><%= t('reservations.total_num_of_classes') %></div>
+                <div class="col-md-8">
+                  <p id="modal-class-count-store"></p>
+                </div>
+                <div class="col-md-4 text-muted"><%= t('reservations.num_of_students') %></div>
+                <div class="col-md-8">
+                  <p id="modal-student-count-store"></p>
+                </div>
+              </div>
+            </div>
+            <!-- Slot Booking (Right, 8 Columns) -->
+            <div class="col-md-6" id="slot-bookings-horizontal-store">
+            </div>
+          </div>
+          <!-- Store Selection & Address (Two Columns) -->
+          <div class="row mt-4">
+            <!-- Store Selection -->
+            <div class="col-md-6">
+              <h6 class="fw-bold"><%= t('reservations.store_selection') %></h6>
+              <div class="col-md-6">
+                <select id="store-select" class="form-select">
+                  <option id="modal-store-names-store" value=""></option>
+                  <!-- Dynamically populate stores here -->
+                </select>
+              </div>
+            </div>
+            <!-- Store Address -->
+            <div class="col-md-6">
+              <h6 class="fw-bold"><%= t('reservations.store_address') %></h6>
+              <div class="row">
+                <div class="col-md-4 text-muted"><%= t('reservations.store_code') %></div>
+                <div class="col-md-8" id="modal-store-code-store"></div>
+                <div class="col-md-4 text-muted"><%= t('reservations.store_name') %></div>
+                <div class="col-md-8" id="modal-store-name-store"></div>
+                <div class="col-md-4 text-muted"><%= t('reservations.store_address') %></div>
+                <div class="col-md-8" id="modal-store-address-store"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+          <%= t('back') %>
+        </button>
+        <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">
+          <%= t('submit') %>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

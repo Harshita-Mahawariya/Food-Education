@@ -1,0 +1,5 @@
+<%= render :layout => 'layout/shared/common_layout', :locals => { title: t('admins.reservations.index') } do %>
+  <div class="mb-4 pb-2" data-controller="calendar">
+    <%= render "search_filters", categories: @categories , reservations: @reservations %>
+  </div>
+<% end %>

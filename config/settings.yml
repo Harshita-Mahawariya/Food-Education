@@ -1,0 +1,197 @@
+shared:
+  KT_THEME: 'metronic'
+
+  # Theme layout templates directory
+
+  KT_THEME_LAYOUT_DIR: 'layout'
+
+
+  # Theme Mode
+  # Value: light | dark | system
+
+  KT_THEME_MODE_DEFAULT: 'light'
+  KT_THEME_MODE_SWITCH_ENABLED: true
+
+
+  # Theme Direction
+  # Value: ltr | rtl
+
+  KT_THEME_DIRECTION: 'ltr'
+
+
+  # Theme Assets
+
+  KT_THEME_ASSETS:
+    "favicon": "logos/favicon.ico"
+    "fonts": [
+      'https://fonts.googleapis.com/css?family=Inter:300,400,500,600,700',
+    ]
+    "css": [
+      "global/plugins.bundle.css",
+      "style.bundle.css",
+      "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css"
+    ]
+    "js": [
+      "global/plugins.bundle.js",
+      "scripts.bundle.js",
+      "https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js"
+    ]
+
+
+  # Theme Vendors
+
+  KT_THEME_VENDORS:
+    "datatables": {
+      "css": [
+        "custom/datatables/datatables.bundle.css"
+      ],
+      "js": [
+        "custom/datatables/datatables.bundle.js",
+        "custom/apps/user-management/users/list/table.js"
+      ]
+    }
+    "formvalidator": {
+      "js": [
+        "custom/formvalidator/AutoFocus.min.js",
+        "custom/formvalidator/StartEndDate.min.js"
+      ]
+    }
+    "formrepeater": {
+      "js": [
+        "custom/formrepeater/formrepeater.bundle.js"
+      ]
+    }
+    "fullcalendar": {
+      "css": [
+        "custom/fullcalendar/fullcalendar.bundle.css"
+      ],
+      "js": [
+        "custom/fullcalendar/fullcalendar.bundle.js"
+      ]
+    }
+    "flotcharts": {
+      "js": [
+        "custom/flotcharts/flotcharts.bundle.js"
+      ]
+    }
+    "google-jsapi": {
+      "js": [
+        "//www.google.com/jsapi"
+      ]
+    }
+    "tinymce": {
+      "js": [
+        "custom/tinymce/tinymce.bundle.js",
+        "custom/tinymce/langs/ja.js"
+      ]
+    }
+    "ckeditor-classic": {
+      "js": [
+        "custom/ckeditor/ckeditor-classic.bundle.js",
+        "custom/ckeditor/ja.js"
+      ]
+    }
+    "ckeditor-inline": {
+      "js": [
+        "custom/ckeditor/ckeditor-inline.bundle.js"
+      ]
+    }
+    "ckeditor-balloon": {
+      "js": [
+        "custom/ckeditor/ckeditor-balloon.bundle.js"
+      ]
+    }
+    "ckeditor-balloon-block": {
+      "js": [
+        "custom/ckeditor/ckeditor-balloon-block.bundle.js"
+      ]
+    }
+    "ckeditor-document": {
+      "js": [
+        "custom/ckeditor/ckeditor-document.bundle.js"
+      ]
+    }
+    "draggable": {
+      "js": [
+        "custom/draggable/draggable.bundle.js"
+      ]
+    }
+    "fslightbox": {
+      "js": [
+        "custom/fslightbox/fslightbox.bundle.js"
+      ]
+    }
+    "jkanban": {
+      "css": [
+        "custom/jkanban/jkanban.bundle.css"
+      ],
+      "js": [
+        "custom/jkanban/jkanban.bundle.js"
+      ]
+    }
+    "typedjs": {
+      "js": [
+        "custom/typedjs/typedjs.bundle.js"
+      ]
+    }
+    "cookiealert": {
+      "css": [
+        "custom/cookiealert/cookiealert.bundle.css"
+      ],
+      "js": [
+        "custom/cookiealert/cookiealert.bundle.js"
+      ]
+    }
+    "cropper": {
+      "css": [
+        "custom/cropper/cropper.bundle.css"
+      ],
+      "js": [
+        "custom/cropper/cropper.bundle.js"
+      ]
+    }
+    "vis-timeline": {
+      "css": [
+        "custom/vis-timeline/vis-timeline.bundle.css"
+      ],
+      "js": [
+        "custom/vis-timeline/vis-timeline.bundle.js"
+      ]
+    }
+    "jstree": {
+      "css": [
+        "custom/jstree/jstree.bundle.css"
+      ],
+      "js": [
+        "custom/jstree/jstree.bundle.js"
+      ]
+    }
+    "prismjs": {
+      "css": [
+        "custom/prismjs/prismjs.bundle.css"
+      ],
+      "js": [
+        "custom/prismjs/prismjs.bundle.js"
+      ]
+    }
+    "leaflet": {
+      "css": [
+        "custom/leaflet/leaflet.bundle.css"
+      ],
+      "js": [
+        "custom/leaflet/leaflet.bundle.js"
+      ]
+    }
+    "bootstrap-select": {
+      "css": [
+        "custom/bootstrap-select/bootstrap-select.bundle.css"
+      ],
+      "js": [
+        "custom/bootstrap-select/bootstrap-select.bundle.js"
+      ]
+    }
+
+
+production:
+
+development:

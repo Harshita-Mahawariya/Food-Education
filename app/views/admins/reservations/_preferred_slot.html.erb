@@ -1,0 +1,137 @@
+<div class='row gy-0 mb-6 mb-xl-12'>
+  <!-- Calendar Section -->
+  <div class='col-md-7 p-0'>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="d-flex align-items-center date">
+        <!-- Month Navigation -->
+        <%= link_to image_tag('icn-arrow-left.svg', alt: 'Previous Month'), edit_admins_reservation_path(booking_requests, month: current_date.prev_month&.strftime('%Y-%m')), class: "month-nav" %>
+        <span class="fs-5"><%= current_date&.strftime('%Y年 %m月') %></span>
+        <%= link_to image_tag('icn-arrow-right2.svg', alt: 'Next Month'), edit_admins_reservation_path(booking_requests, month: current_date.next_month&.strftime('%Y-%m')), class: "month-nav" %>
+      </div>
+    </div>
+    <!-- Calendar -->
+    <div class="reservation-calendar p-0-md">
+      <div class="calendar-row">
+        <% localized_week_days.each do |day_name| %>
+          <div class="calendar-head">
+            <span><%= day_name %></span>
+          </div>
+        <% end %>
+      </div>
+      <div class="calendar-row align-items-center flex-wrap">
+        <% (current_date.beginning_of_month.beginning_of_week(:monday)..current_date.end_of_month.end_of_week(:monday)).each do |date| %>
+          <% slot_info = slot_counts[date] || { is_am: 0, is_pm: 0 } %>
+          <!-- Check if the date is selected in the current booking request -->
+          <% is_selected = booking_requests&.slot_bookings&.pluck(:booking_date)&.include?(date) %>
+          <!-- Check if the date is in the preloaded booked offline dates -->
+          <% booked_offline_class = booked_offline_dates.include?(date) %>
+          <!-- Apply 'selected' if it's a chosen date, otherwise mute it if it's an offline booked date -->
+          <div class="calendar-date <%= 'selected' if is_selected %> <%= 'muted' if (date.month != current_date.month || @muted_dates&.(date) || (booked_offline_class)) %>" data-date="<%= date %>">
+            <% if date.month != current_date.month %>
+              <!-- Empty Box for Muted Dates (Next/Prev Month) -->
+            <% else %>
+              <% if @muted_dates&.(date) || booked_offline_class %>
+                <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+                  <div class="fs-6 fs-12-md p-1"><%= sanitize(localized_date_format(date)) %></div>
+                  <span class="text-muted fs-14-md">✕</span>
+                </div>
+              <% else %>
+                <!-- Normal Content for Current Month -->
+                <div class="fs-6 fs-12-md"><%= sanitize(localized_date_format(date)) %></div>
+                <div class="d-flex justify-content-between p-1 w-100">
+                  <span class="fw-normal fs-12-md"><%= t('admins.m_calendars.am') %></span>
+                  <span class="fw-normal fs-12-md"><%= t('admins.m_calendars.pm') %></span>
+                </div>
+                <div class="d-flex justify-content-between p-1 w-100">
+                  <span class="<%= slot_info[:is_am] > 0 ? 'text-bold fs-14-md' : 'text-muted' %>">
+                    <%= slot_info[:is_am] > 0 ? slot_info[:is_am] : '✕' %>
+                  </span>
+                  <span class="<%= slot_info[:is_pm] > 0 ? 'text-bold fs-14-md' : 'text-muted' %>">
+                    <%= slot_info[:is_pm] > 0 ? slot_info[:is_pm] : '✕' %>
+                  </span>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <!-- Slot Booking & Selection -->
+  <div class='col-md-5 mt-8'>
+    <%= reservation_detail(t('reservations.class_date'), format_date_with_full_year_and_day_kanji(slot.booking_date)) %>
+    <%= reservation_detail(t('reservations.class_time'), "#{slot.start_time&.strftime('%H:%M')} ~ #{slot.end_time&.strftime('%H:%M')}") %>
+    <%= form_with url: calendar_slot_edit_admins_reservations_path, method: :put do |f| %>
+      <%= form_group(f, :grade, t('reservations.grade'), slot.grade) %>
+      <%= form_group(f, :class, t('reservations.class'), slot.klass) %>
+      <%= form_group(f, :total_nu_of_participating_students, t('reservations.total_nu_of_participating_students'), slot.students_count) %>
+      <%= f.hidden_field :id, value: @booking_request.id %>
+      <%= f.hidden_field :slot_id, value: slot.id %>
+      <div class="row align-items-start">
+        <!-- Show Available Time Slots (AM & PM) -->
+        <div class="col-md-8">
+          <div class="mt-3">
+            <% meridian_collection.each do |meridian| %>
+              <div class="mb-2">
+                <h5 class="text-dark fw-bold">
+                  <%= t("m_classes.time_settings.meridian_time.#{meridian.downcase}") %>
+                </h5>
+                <div class="row g-0">
+                  <% slots(meridian, available_am_slots, available_pm_slots).each do |setting| %>
+                    <div class="col-12">
+                      <div class="d-flex align-items-center justify-content-between px-2 py-2">
+                        <!-- Checkbox (Only show if available) -->
+                        <% if setting.start_time.present? && setting.end_time.present? %>
+                          <div class="col-1 text-start">
+                            <% unless @booked_slots.include?([setting.start_time, setting.end_time]) %>
+                              <input type="checkbox" name="<%= meridian.downcase %>_slot[]" value="<%= setting.id %>"
+                              <%= setting.panel.present? ? slot_checked_attribute(setting, slot) : 'disabled' %>
+                              <%= slot_booked?(setting, slot) ? 'checked' : '' %>>
+                            <% end %>
+                          </div>
+                          <!-- Panel Name -->
+                          <div class="col-2 text-start">
+                            <span class="fw-semibold">
+                              <%= t("reservations.time_settings.panel", number: setting.panel.to_s.gsub("Panel", "").strip) %>
+                            </span>
+                          </div>
+                          <!-- Time Display -->
+                          <div class="col-6 text-start">
+                            <% if setting.start_time.present? && setting.end_time.present? %>
+                              <%= setting.start_time.strftime('%H:%M') %> ~ <%= setting.end_time.strftime('%H:%M') %>
+                            <% else %>
+                              &nbsp; <!-- Keeps spacing correct -->
+                            <% end %>
+                          </div>
+                          <!-- Maru (〇) / Batsu (✕) Status -->
+                          <div class="col-2 text-start">
+                            <% if @booked_slots.include?([setting.start_time, setting.end_time]) %>
+                              <span class="fw-bold">✕</span>
+                            <% else %>
+                              <span class="fw-bold">〇</span>
+                            <% end %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <!-- Number of Classes Selection -->
+        <div class="col-md-4">
+          <div class="form-group">
+            <label class="fw-bold" for="number_of_classes"></label>
+            <%= f.select :number_of_classes, options_for_select((1..@booking_request.school_class_info.classes_count).to_a, slot.number_of_classes), { include_blank: false }, class: 'form-select' %>
+          </div>
+        </div>
+      </div>
+      <div class='d-flex justify-content-end mt-15'>
+        <%= link_to t('cancel'), admins_reservations_path, class: 'btn btn-light me-5' %>
+        <%= f.submit t('reservations.update'), class: 'btn btn-primary', id: 'submit_button' %>
+      </div>
+    <% end %>
+  </div>
+</div>

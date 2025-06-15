@@ -1,0 +1,45 @@
+<%= render layout: 'layout/shared/common_layout', locals: { title: t('admins.feedbacks.show') } do %>
+  <div class='row gy-0 mb-6 mb-xl-12'>
+    <div class='col-md-6'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.school_info') %></strong></h6>
+          </div>
+          <%= render 'admins/feedbacks/school_info', booking_request: @booking_request, email: 'email@gmail.com', school_name: @feedback.school_name || t('null_data'), postal_code: @feedback.post_code || t('null_data'), address: @feedback.address || t('null_data'), school_phone_number: @feedback.telephone_number || t('null_data') %>
+        </div>
+      </div>
+    </div>
+    <div class='col-md-6'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.class_info') %></strong></h6>
+          </div>
+          <%= render 'admins/feedbacks/class_info', class_name: @feedback.m_class_class_name || t('null_data'), category: @feedback.category_name || t('null_data'), class_type: t('null_data'), duration: @feedback.m_class_time_required || t('null_data'), total_classes: @feedback.classes_count || t('null_data'), total_people: @feedback.students_count || t('null_data'), booking_request: @feedback.booking_request %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class='row gy-0 mb-6 mb-xl-12'>
+    <div class='col-md-12'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <%= render 'admins/feedbacks/booking_info', slot_bookings: @slot_bookings %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class='row gy-0 mb-6 mb-xl-12'>
+    <div class='col-md-12'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('feedback.feedback_details') %></strong></h6>
+          </div>
+          <%= render 'admins/feedbacks/feedback_details', feedback: @feedback %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

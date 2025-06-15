@@ -1,0 +1,17 @@
+<tr class="<%= row_class(date) %> border-bottom-solid-black">
+  <td class="p-1">
+    <!-- Calling application helper method to show the dates in locale language - Harshita (11/02/2025)-->
+    <%= localized_date_format(date) %>
+  </td>
+  <% m_users.each do |user| %>
+    <%= hidden_field_tag schedule_field(date, user.id, :user_id), user.id %>
+    <%= hidden_field_tag schedule_field(date, user.id, :date), date %>
+    <% user_calendar = user_calendar_data(local_assigns[:user_data], user.id, date) %>
+    <td class="px-10">
+      <%= schedule_select_tag(date, user.id, :is_am, user_calendar[:is_am]) %>
+    </td>
+    <td class="px-10">
+      <%= schedule_select_tag(date, user.id, :is_pm, user_calendar[:is_pm]) %>
+    </td>
+  <% end %>
+</tr>

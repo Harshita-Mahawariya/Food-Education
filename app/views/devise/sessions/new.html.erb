@@ -1,0 +1,58 @@
+<body id="kt_body" class="app-blank bgi-size-cover bgi-attachment-fixed bgi-position-center bgi-no-repeat" style="background-image: url('<%= image_path('login_bg.jpg') %>');">
+  <!-- Login Form on the Right (Centered Vertically) -->
+  <div class="d-flex flex-column flex-column-fluid flex-lg-row align-items-center justify-content-around">
+    <!--begin::Aside (left side)-->
+    <div class="d-flex flex-center pt-15 pt-lg-0 px-10">
+      <div class="d-flex flex-center flex-lg-start flex-column">
+        <!-- Logo -->
+        <a class="mb-7">
+          <%= image_tag('belc_logo.svg') %>
+        </a>
+        <!-- Welcome Text Below Logo -->
+        <h2 class="text-white fw-normal m-0">
+          <%= t('authentications.welcome_to') %>
+        </h2>
+      </div>
+    </div>
+    <!--begin::Body (right side with form)-->
+    <div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12 p-lg-20">
+      <div class="bg-body d-flex flex-column align-items-stretch flex-center rounded-4 w-md-600px p-20 h-600px">
+        <!--begin::Wrapper-->
+        <div class="d-flex flex-center flex-column flex-column-fluid px-lg-10">
+          <div class="form w-100 fv-plugins-bootstrap5 fv-plugins-framework">
+            <!-- Centered Image -->
+            <div class="text-center mb-30">
+              <%= image_tag('logo_2.svg', class: 'logo-medium') %>
+              <h2 class="text-black fw-normal mt-8 mb-0">
+                <%= t('authentications.welcome_to') %>
+              </h2>
+            </div>
+            <!-- Flash Message -->
+            <% if flash.any? %>
+              <div data-controller="flash" data-flash-target="flashMessage" class="flash-message <%= flash_class(flash.keys.first) %>">
+                <%= flash[flash.keys.first] %>
+              </div>
+            <% end %>
+            <!-- Login Form -->
+            <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { data: { controller: "form-validation", target: "form-validation.form", action: "submit->form-validation#handleSubmit" } }) do |f| %>
+              <!-- Email Field -->
+              <div class="fv-row mb-8 fv-plugins-icon-container">
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control bg-transparent", placeholder: t('authentications.email'), data: { target: "form-validation.email" } %>
+              </div>
+              <!-- Password Field -->
+              <div class="fv-row mb-8 fv-plugins-icon-container">
+                <%= f.password_field :password, autocomplete: "current-password", class: "form-control bg-transparent", placeholder: t('authentications.password'), data: { target: "form-validation.password" } %>
+              </div>
+              <!-- Submit Button -->
+              <div class="fv-row">
+                <%= f.submit t('authentications.login'), class: "btn btn-primary btn-lg w-100", data: { target: "form-validation.submitButton" } %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        <!--end::Wrapper-->
+      </div>
+    </div>
+    <!--end::Body-->
+  </div>
+</body>

@@ -1,0 +1,83 @@
+<div data-controller="notes-modal">
+  <div class="modal fade" id="notesModal" tabindex="-1" aria-labelledby="notesModalLabel" aria-hidden="false" data-bs-target="notesModal" data-action="show.bs.modal->notes-modal#updateMemo">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content">
+        <!-- Close Button -->
+        <div class="btn-close position-absolute top-0 end-0 p-3" data-bs-dismiss="modal" aria-label="Close"></div>
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <%= t('reservations.application_id') %>: <span id="notes-modal-application-id"></span>
+          </h5>
+          <h5 class="modal-title text-end">
+            <span id="notes-modal-school-name"></span>
+          </h5>
+        </div>
+        <!-- Toggle Switch -->
+        <div class="modal-body">
+          <div class="row align-items-center px-3">
+            <!-- Text on the left -->
+            <div class="col-auto">
+              <h2 class="mb-0"><%= t('reservations.memo') %></h2>
+            </div>
+            <!-- Toggle Switch on the right -->
+            <div class="col d-flex justify-content-end">
+              <div class="form-check form-switch form-check-custom form-check-solid">
+                <label class="form-check-label me-2" for="toggleNotesForm"><%= t('edit_mode') %></label>
+                <input class="form-check-input" type="checkbox" id="toggleNotesForm" checked data-action="change->notes-modal#toggleForm">
+              </div>
+            </div>
+          </div>
+          <!-- Form Wrapper -->
+          <div id="notesFormContainer">
+            <%= form_with url: booking_memo_support_edit_admins_reservations_path, method: :put, data: { turbo: false }, html: { data: { controller: "notes-modal" } } do |f| %>
+              <!-- Hidden Application ID -->
+              <%= f.hidden_field :booking_id, id: "modal-hidden-booking-id", name: "booking_id" %>
+              <div class="row p-3">
+                <div class="fv-row col-md-12">
+                  <%= f.text_area :memo, id: "notes-modal-memo-input", class: "form-control", placeholder: t("reservations.memo"), rows: 10, data: { notes_modal_target: "field" } %>
+                </div>
+              </div>
+              <h2 class="p-3"><%= t('reservations.support') %></h2>
+              <div class="row p-3">
+                <div class="fv-row col-md-12">
+                  <%= f.text_area :support, id: "notes-modal-support-input", class: "form-control", placeholder: t("reservations.support"), rows: 10, data: { notes_modal_target: "field" } %>
+                </div>
+              </div>
+              <div class="modal-footer d-flex justify-content-right">
+                <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                  <%= t('close') %>
+                </button>
+                <button type="submit" class="btn btn-primary" data-notes-modal-target="updateButton" data-action="click->notes-modal#submitForm">
+                  <%= t('reservations.update') %>
+                </button>
+              </div>
+            <% end %>
+          </div>
+          <!-- Show Button (Initially Hidden) -->
+          <div id="showNotesButton" class="d-none">
+            <!-- Memo Data Source -->
+            <div class="row p-3 mt-0">
+              <div class="fv-row col-md-12 h-300">
+                <span class="text-break" id="notes-modal-memo"></span>
+              </div>
+            </div>
+            <div class="row align-items-center px-3">
+              <div class="col-auto">
+                <h2 class="p-3"><%= t('reservations.support') %></h2>
+                <div class="h-300">
+                  <span class="text-break" id="notes-modal-support"></span>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer d-flex justify-content-right">
+              <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                <%= t('close') %>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

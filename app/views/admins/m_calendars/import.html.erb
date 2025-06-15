@@ -1,0 +1,86 @@
+<%= render layout: 'layout/shared/common_layout', locals: { title: t('import') } do %>
+  <div class="card h-100 min-h-500px">
+    <div class="card-header border-1 pt-6">
+      <div class="card-title">
+        <%= t('admins.m_calendars.import') %>
+      </div>
+    </div>
+    <div class="card-body py-4">
+      <div>
+        <div class="row mt-5">
+          <div class="col-md-10">
+            <%= form_for :m_calendars, url: import_admins_m_calendars_path, method: 'POST', html: { multipart: true, data: { turbo: false }, id: 'calendar_import_form' } do |f| %>
+              <div class="row">
+                <div class="col-md-5">
+                  <%= f.file_field :excel_file, class: "form-control mb-2", accept: '.xlsx', required: true %>
+                </div>
+                <div class="col-md-7">
+                  <%= submit_tag(t('file_uploads.import_button'), class: "w-150px btn btn-primary me-2", data: { disable_with: false }, id: 'm_calendar_excel_import_button')%>
+                  <%= link_to t('cancel'), import_admins_m_calendars_path, class: 'btn btn-secondary', data: {disable_with: t('please_wait')} %>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <%= link_to download_sample_file_admins_m_calendars_path, class: 'menu-link', download: true do %>
+                    <%= t('file_uploads.sample_file_link') %>
+                  <% end %>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <% if @upload_results.present? %>
+        <h2 class="mt-5 mb-2">
+          <%= t('file_uploads.file_upload_result') %>
+        </h2>
+        <div class="ibox-content">
+          <table class="table table-striped table-bordered gy-5 gs-7">
+            <tr>
+              <th class="col-md-3"><%= t("file_uploads.filename") %></th>
+              <td class="col-md-9"><%= @upload_results[:filename] %></td>
+            </tr>
+            <tr>
+              <th class="col-md-3"><%= t("file_uploads.uploaded_by") %></th>
+              <td class="col-md-9">
+                <strong><%= @upload_results[:result_status] %></strong><br>
+                <%= result_count(@success_records, @updated_records, @errors) %>
+              </td>
+            </tr>
+            <tr>
+              <th class="col-md-3"><%= t('file_uploads.uploaded_by') %></th>
+              <td class="col-md-9"><%= @upload_results[:uploaded_by] %></td>
+            </tr>
+            <tr>
+              <th class="col-md-3"><%= t('file_uploads.upload_time') %></th>
+              <td class="col-md-9"><%= format_date(@upload_results[:upload_time]) %></td>
+            </tr>
+          </table>
+        </div>
+      <% end %>
+      <% if @errors.present? %>
+        <h4 class="mt-5 mb-2"><%= t('file_uploads.label_errors')%></h4>
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered gy-5 gs-7">
+            <thead>
+              <tr class="fw-bold fs-6 text-gray-800">
+                <th class="col-md-1">SR#</th>
+                <th class="col-md-2"><%= t('authentications.email')%></th>
+                <th class="col-md-9"><%= t('file_uploads.error_desc')%></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @errors.each_with_index do |error, index| %>
+                <tr>
+                  <td class="col-md-1"><%= index + 1 %> </td>
+                  <td class="col-md-2"><%= error[1] %> </td>
+                  <td class="col-md-9"><%= error[2]&.join(', ') %> </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

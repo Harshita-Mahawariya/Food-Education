@@ -1,0 +1,297 @@
+
+
+.slot-booking-card {
+  min-width: 300px; /* Adjust width for better appearance */
+  max-width: 350px;
+  padding-right: 15px;
+  margin-left: 15px; /* Adds spacing between cards */
+}
+
+#kt_body {
+  background-image: url('<%= asset_path(' login_bg.jpg') %>');
+  background-size: cover;
+  /* Ensure it covers the entire body */
+  background-attachment: fixed;
+  background-position: center center;
+  height: 100%;
+  /* Set height to 80% of the viewport */
+}
+
+.h-300 {
+  height: 300px;
+  overflow-y: auto;
+}
+
+.zoom-container {
+  display: flex;
+  flex-direction: column; /* Ensures everything aligns from top */
+  align-items: flex-start; /* Align content to the top */
+}
+
+.zoom-icon {
+  display: flex;
+  align-items: flex-start; /* Align icon at the top */
+  margin-right: 10px; /* Add spacing between icon and URL */
+}
+
+.zoom-img {
+  width: 40px; /* Adjust icon size */
+  height: 40px;
+}
+
+.zoom-url {
+  font-size: 16px;
+  color: #007bff; /* Match typical link color */
+  text-decoration: none;
+  word-break: break-word;
+  align-self: flex-start; /* Ensures URL is aligned at the top */
+}
+
+.zoom-url:hover {
+  text-decoration: underline;
+}
+
+.logo-medium {
+  width: 250px;
+}
+
+/* General Reservation Calendar Styling */
+.reservation-calendar {
+  max-width: 100%;
+  margin: auto;
+  padding: 10px;
+}
+
+.reservation-calendar .calendar-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.reservation-calendar .calendar-row > * {
+  width: calc(100% / 7);
+  min-width: 50px;
+}
+
+/* Calendar Header */
+.reservation-calendar .calendar-head {
+  background-color: #F2EEE7;
+  border: 1px solid #DBD7CE;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  padding: 7px 5px;
+}
+
+/* Calendar Date Box */
+.reservation-calendar .calendar-date {
+  min-height: 110px;
+  background-color: #fff;
+  border: 1px solid #DBD7CE;
+  font-size: 15px;
+  text-align: center;
+  padding: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center; /* Ensure horizontal centering */
+}
+
+/* Muted Dates (Outside Selected Month) */
+.reservation-calendar .calendar-date.muted {
+  color: #999;
+  background-color: #f4f4f4;
+  pointer-events: none;
+  opacity: 0.5;
+
+  /* Fully Center Content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 110px;
+}
+
+/* Ensuring 'X' inside muted dates is centered */
+.reservation-calendar .calendar-date.muted span {
+  font-size: 18px;
+  font-weight: bold;
+  color: #999;
+}
+
+/* Ensuring text inside today's date remains white */
+.reservation-calendar .calendar-date.today span,
+.reservation-calendar .calendar-date.today div {
+  color: white !important;
+}
+
+/* Hover Effect */
+.reservation-calendar .calendar-date:hover {
+  background-color: #A41215;
+  cursor: pointer;
+}
+
+/* Available Slots */
+.reservation-calendar .calendar-date .text-bold {
+  font-weight: bold;
+  color: #1C1C1C;
+}
+
+/* Unavailable Slots */
+.reservation-calendar .calendar-date .text-muted {
+  color: #A0A0A0;
+}
+
+@media (min-width: 768px) {
+  .menu-sub-lg-dropdown {
+      border-radius: 0.475rem;
+      background-color: var(--kt-menu-dropdown-bg-color);
+      box-shadow: var(--kt-menu-dropdown-box-shadow);
+  }
+}
+
+/* RESPONSIVE STYLES */
+/* For iPad Mini, Tablets (768x1024) */
+@media (max-width: 1024px) {
+  .reservation-calendar .calendar-row > * {
+    width: calc(100% / 7);
+  }
+  .reservation-calendar .calendar-date {
+    min-height: 90px;
+    font-size: 14px;
+    padding: 3px;
+  }
+  .reservation-calendar .calendar-head {
+    font-size: 14px;
+    padding: 6px 4px;
+  }
+}
+/* For Larger Tablets (820x1180) */
+@media (max-width: 1180px) {
+  .reservation-calendar .calendar-row > * {
+    width: calc(100% / 7);
+  }
+  .reservation-calendar .calendar-date {
+    min-height: 95px;
+    font-size: 14px;
+  }
+  .reservation-calendar .calendar-head {
+    font-size: 15px;
+  }
+}
+/* For Larger Screens (1024x1366) */
+@media (max-width: 1366px) {
+  .reservation-calendar .calendar-row > * {
+    width: calc(100% / 7);
+  }
+  .reservation-calendar .calendar-date {
+    min-height: 110px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 991px) {
+  .fs-12-md{
+    font-size: 12px !important;
+  }
+  .fs-14-md{
+    font-size: 14px !important;
+  }
+  .p-0-md{
+    padding: 0px;
+  }
+}
+
+/* Add Horizontal Scroll for Table */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  white-space: nowrap;
+}
+
+/* Adjustments for table columns */
+.w-110px { width: 110px !important; }
+.w-140px { width: 140px !important; }
+
+.user-menu{
+  position: absolute !important;
+  transform: translate3d(-0.5px, 48.5px, 0px) !important;
+}
+
+.master-menu{
+  position: absolute !important;
+  transform: translate3d(0px, 64px, 0px) !important;
+}
+
+.edit-icon{
+  height: 25px;
+  width: 25px;
+}
+
+/* Centered Image and Spacing */
+.text-center.mb-30 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.no_wrap_style {
+  max-width: 60px !important;
+  max-height: 17px !important;
+  margin-right: 10px !important;
+}
+
+.image_class {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: calc(-1 * var(--bs-gutter-y));
+  margin-right: calc(-0.5 * var(--bs-gutter-x));
+  margin-left: calc(-0.5 * var(--bs-gutter-x));
+}
+
+.image_class>* {
+  flex-shrink: 0;
+  /*  width: 100%;*/
+  max-width: 100%;
+  padding-right: calc(var(--bs-gutter-x) * 0.5);
+  padding-left: calc(var(--bs-gutter-x) * 0.5);
+  margin-top: var(--bs-gutter-y);
+}
+
+.thumbnail {
+  width: 200px;
+  height: 200px;
+  position: relative;
+}
+
+.thumbnail img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.thumbnail a {
+  display: block;
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  overflow: hidden;
+}
+
+.border-radius-15px {
+  border-radius: 15px !important;
+}
+
+.border-bottom-alice-blue {
+  border-bottom: 1px solid #eff2f5 !important;
+}
+
+.p-1px {
+  padding: 1px !important;
+}
+
+.responsive-content img {
+  max-width: 100%; /* Ensures the image does not exceed its container */
+  height: auto; /* Maintains aspect ratio */
+  display: block;
+  margin: 0 auto;
+}

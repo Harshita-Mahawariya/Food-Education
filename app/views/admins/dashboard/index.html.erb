@@ -1,0 +1,6 @@
+<% content_for :title do %>
+<% end %>
+<% content_for :layout do %>
+  <%= I18n.t('dashboards.index') %>
+<% end %>
+<%= render template: "#{Rails.configuration.settings.KT_THEME_LAYOUT_DIR}/default" %>

@@ -1,0 +1,26 @@
+<% unless flash.empty? %>
+  <script type="text/javascript">
+    toastr.options = {
+      closeButton: true,
+      debug: false,
+      newestOnTop: false,
+      progressBar: false,
+      preventDuplicates: false,
+      timeOut: 5000,
+      extendedTimeOut: 300000,
+      tapToDismiss: false
+    };
+    <% flash.each do |msg| %>
+      <% type = msg[0].to_s.gsub('alert', 'error').gsub('notice', 'success') %>
+      <% Array(msg[1]).each do |msg_content| %>
+        toastr['<%= type %>']('<%= msg_content.try(:html_safe)%>');
+      <% end %>
+    <% end %>
+    <% flash.clear %>
+    KTApp.hidePageLoading();
+    var loadingEl = document.getElementsByClassName("page-loader");
+    if (typeof loadingEl[0] !== 'undefined')
+      loadingEl[0].remove();
+  </script>
+<% end %>
+

@@ -1,0 +1,73 @@
+<div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+  <div class="card card-flush py-4">
+    <div class="card-body pt-0">
+      <%= form_with url: search_filter_admins_reservations_path, method: :post, class: "search-filters", data: { turbo_frame: "reservations_list" } do |f| %>
+        <div class="form-group row p-3">
+          <div class="col-md-6">
+            <%= f.label :school_name, t("reservations.school_name"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.text_field :school_name, class: "form-control", placeholder: t("reservations.school_name") %>
+          </div>
+          <div class="col-md-3">
+            <%= f.label :m_category, t("m_classes.m_category"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :m_category_id, options_for_select([ [t('m_classes.m_category_name'), ''] ] + categories&.map { |c| [c.category_name, c.id] }, selected: nil), { include_blank: false }, { class: 'form-select', 'data-control': 'select2', 'data-placeholder': t('m_classes.m_category_name'), 'allow-clear': true } %>
+          </div>
+          <div class="col-md-3">
+            <%= f.label :m_class_type, t("m_classes.m_class_type"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :m_class_type_id, options_for_select([ [t('m_classes.m_class_type'), ''] ] + MClassType.all.map { |type| [type.type_name, type.id] }, selected: nil), { include_blank: false }, { class: 'form-select', 'data-control': 'select2', 'data-placeholder': t('m_classes.m_class_type'), 'allow-clear': true } %>
+          </div>
+        </div>
+        <div class="form-group row p-3">
+          <div class="col-md-6">
+            <%= f.label :class_name, t("m_classes.class_name"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :m_class_id, options_for_select([ [t('m_classes.class_name'), ''] ] + MClass.all.map { |type| [type.class_name, type.id] }, selected: nil), { include_blank: false }, { class: "form-select", 'data-control': 'select2', 'data-placeholder': t('m_classes.class_name'), 'allow-clear': true } %>
+          </div>
+          <div class="col-md-3">
+            <%= f.label :reservation_from, t("reservations.reservation_from"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.text_field :reservation_from, class: "form-control", placeholder: "Pick a date", data: { calendar_target: "input" } %>
+          </div>
+          <div class="col-md-3">
+            <%= f.label :reservation_to, t("reservations.reservation_to"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.text_field :reservation_to, class: "form-control", placeholder: "Pick a date", data: { calendar_target: "input" } %>
+          </div>
+        </div>
+        <div class="form-group row p-3">
+          <div class="col-md-4">
+            <%= f.label :reservation_status, t("reservations.reservation_status"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :reservation_status, BookingRequest.defined_enums["booking_request_status"].keys.map { |status| [t("statuses.#{status}"), status] }, { include_blank: true }, { multiple: true, class: 'form-select', name: 'reservation_status[]', data: { placeholder: t('select_chosen_options'), control: 'select2' } } %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :class_status, t("reservations.class_status"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :class_status, [[t("status.published"), true], [t("status.unpublished"), false]], { selected: nil }, { multiple: true, class: "form-select", name: "class_status[]", data: { placeholder: t('select_chosen_options'), control: 'select2' } } %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :person_in_charge, t("m_classes.person_in_charge"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :person_in_charge, [[t("m_classes.one_person"), "1 person"], [t("m_classes.two_persons"), "2 persons"], [t("m_classes.three_persons"), "3 persons"]], { selected: nil }, { multiple: true, class: "form-select", name: "person_in_charge[]", data: { placeholder: t('select_chosen_options'), control: 'select2' } } %>
+          </div>
+        </div>
+        <div class="form-group row p-3">
+          <div class="col-md-4">
+            <%= f.label :preliminary_meeting_date_from, t("reservations.preliminary_meeting_date_from"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.text_field :preliminary_meeting_date_from, class: "form-control", placeholder: "Pick a date", data: { calendar_target: "input" } %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :preliminary_meeting_date_to, t("reservations.preliminary_meeting_date_to"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.text_field :preliminary_meeting_date_to, class: "form-control", placeholder: "Pick a date", data: { calendar_target: "input" } %>
+          </div>
+          <div class="col-md-4">
+            <%= f.label :rearrangement, t("reservations.rearrangement"), class: "fw-semibold fs-6 mb-2" %>
+            <%= f.select :rearrangement, options_for_select([ [t('select_chosen_options'), ''] ] + [[t("reservations.booking_date"), "booking_date"], [t("reservations.preliminary_meeting_date"), "preliminary_meeting_date"]], selected: nil), { include_blank: false }, { class: "form-select", 'data-control': 'select2', 'data-placeholder': t('select_chosen_options'), 'allow-clear': true } %>
+          </div>
+        </div>
+        <div class="form-group row p-3">
+          <div class = "d-flex justify-content-end mt-3">
+            <%= link_to t('clear'), admins_reservations_path, class: 'btn btn-light me-5' %>
+            <%= f.submit t('search'), class: "btn btn-primary" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+<div class="mt-4 pt-2 pb-2" data-contorller="reservation-approval notes-modal store-edit user-selection dropdown-menu">
+  <%= render "reservation_list", reservations: reservations %>
+</div>

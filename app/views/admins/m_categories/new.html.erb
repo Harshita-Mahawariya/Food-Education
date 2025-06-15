@@ -1,0 +1,9 @@
+<%= render 'layout/shared/common_layout', title: t("m_categories.new_category") do %>
+  <%= form_with(model: @m_category, url: admins_m_categories_path, local: true, html: {
+    class: 'form-horizontal',
+    id: 'category_form',
+    data: { controller: "category-form-validation", category_form_validation_target: "form" }
+  }) do |f| %>
+    <%= render 'form', f: f, m_category: @m_category %>
+  <% end %>
+<% end %>

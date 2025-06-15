@@ -1,0 +1,27 @@
+<%= form_with url: school_information_edit_admins_reservations_path, method: :put do |f| %>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :school_name, t("reservations.school_name"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :school_name, value: school_name, class: "form-control", placeholder: t("reservations.school_name"), maxlength: 100 %>
+  </div>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :postal_code, t("reservations.postal_code"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :postal_code, value: postal_code, class: "form-control", placeholder: t("reservations.postal_code"), maxlength: 100 %>
+  </div>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :address, t("reservations.address"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :address, value: address, class: "form-control", placeholder: t("reservations.address"), maxlength: 200 %>
+  </div>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :school_phone_number, t("reservations.school_phone_number"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :school_phone_number, value: school_phone_number, class: "form-control", placeholder: t("reservations.school_phone_number"), maxlength: 100 %>
+  </div>
+  <div class="fv-row col-md-12 p-3">
+    <%= f.label :email, t("reservations.email"), class: "required fw-semibold fs-6 mb-2" %>
+    <%= f.text_field :email, value: email, class: "form-control", placeholder: t("reservations.email"), readonly: true %>
+  </div>
+  <%= f.hidden_field :id, value: booking_request&.id %>
+  <div class='d-flex justify-content-end mt-5'>
+    <%= link_to t('cancel'), admins_reservations_path, class: 'btn btn-light me-5' %>
+    <%= f.submit t('reservations.update'), class: 'btn btn-primary'%>
+  </div>
+<% end %>

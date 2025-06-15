@@ -1,0 +1,28 @@
+<!-- Did required design changes to meet project theme requirements - Harshita (11/02/2025)-->
+<%= render 'layout/shared/common_layout', title: t("admins.m_calendars.index_title") do %>
+  <div class="card custom-card">
+    <div class="card-body py-4">
+      <%= render 'top_card' do %>
+        <%= render 'month_flatpickr', set_month: @set_month %>
+        <div class="col-12 col-md-6 mb-3 p-2">
+          <div class="d-flex justify-content-end align-items-center">
+            <% if @m_calendars.present? %>
+              <div class="d-flex align-items-center me-3">
+                <%= link_to I18n.t("admins.m_calendars.edit"), edit_admins_m_calendar_path(@m_calendar.id, month: @set_month), class: "btn btn-primary", data: { turbo: false } %>
+              </div>
+            <% end %>
+            <div class="d-flex align-items-center ms-2">
+              <%= form_tag({ controller: "m_calendars", action: "bulk_export", format: :xlsx }, method: "post", data: { turbo: false }) do %>
+                <%= hidden_field_tag 'month', @set_month %>
+                <%= submit_tag t('admins.m_calendars.download'), class: "btn btn-primary menu-link" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+      <%= turbo_frame_tag "calendar_table_frame" do %>
+        <%= render 'calendar_table', calendar_listing: true, create_calendar: false, edit_calendar: false, m_users: @m_users, date_range: @date_range, calendar_data: @calendar_data %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

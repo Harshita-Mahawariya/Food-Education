@@ -1,0 +1,91 @@
+<%= render layout: 'layout/shared/common_layout', locals: { title: t('admins.reservations.edit') } do %>
+  <div class='row gy-0 mb-6 mb-xl-12'>
+    <div class='col-md-6'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.school_info') %></strong></h6>
+          </div>
+          <%= render 'school_information_edit', booking_request: @booking_request, email: @booking_request_details[:email], school_name: @booking_request_details[:school_name], postal_code: @booking_request_details[:postal_code], address: @booking_request_details[:address], school_phone_number: @booking_request_details[:school_phone_number] %>
+        </div>
+      </div>
+    </div>
+    <div class='col-md-6'>
+      <div class='card card-md-stretch me-xl-3 mb-md-0 mb-6 w-100'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.class_info') %></strong></h6>
+          </div>
+          <%= render 'class_information_edit', class_name: @booking_request_details[:class_name], category: @booking_request_details[:category_name], class_type: @booking_request_details[:type_name], duration: @booking_request_details[:duration], booking_request: @booking_request, total_classes: @booking_request_details[:total_classes], total_people: @booking_request_details[:total_people] %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Separate Div for Each Preferred Slot -->
+  <% @booking_request.slot_bookings.group_by(&:priority).sort_by { |priority, _| priority }.each do |priority, slots| %>
+    <div class='row gy-0 mb-6 mb-xl-12'>
+      <div id="preferred-slots-container">
+        <div class="preferred-slot-wrapper">
+          <div class='card custom-card'>
+            <div class='card-body py-4'>
+              <!-- Heading displayed ONCE per priority -->
+              <h4 class="app-toolbar py-3 py-lg-6">
+                <strong><%= t('reservations.application') %> > <%= t('reservations.preferred_date_and_time') %> 第<%= priority %>希望</strong>
+              </h4>
+              <% slots.each_with_index do |slot, index| %>
+                <%= render 'preferred_slot', current_date: @data[:current_date], booked_offline_dates: @data[:booked_offline_dates], slot: slot, booking_requests: @booking_request, slot_index: index + 1, current_date: params[:month].present? ? Date.strptime(params[:month], '%Y-%m') : slot.booking_date.to_date, year: @data[:year],first_day_of_month: @data[:first_day_of_month], last_day_of_month: @data[:last_day_of_month], available_dates: @data[:available_dates], slot_counts: @data[:slot_counts], available_am_slots: @data[:available_am_slots], available_pm_slots: @data[:available_pm_slots], m_class: @data[:m_class], email: @data[:email] %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  <!-- MEMO -->
+  <div class='row gy-0 mb-6 mb-xl-12'>
+    <div class='col-md-6'>
+      <div class='card'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.memo') %></strong></h6>
+          </div>
+          <%= render 'memo', booking_request: @booking_request %>
+        </div>
+      </div>
+    </div>
+    <div class='col-md-6'>
+      <div class='card'>
+        <div class='card-body py-4'>
+          <div class='border-bottom border-2 mb-2'>
+            <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> >
+                <% if @booking_request.m_class&.m_class_type&.type_name.in?([I18n.t('m_class_types.online', locale: I18n.locale), I18n.t('m_class_types.both_online_offline', locale: I18n.locale)]) %>
+                  <%= t('reservations.zoom_url') %>
+                <% else %>
+                  <%= t('reservations.support') %>
+                <% end %>
+              </strong></h6>
+          </div>
+          <% if @booking_request.m_class&.m_class_type&.type_name.in?([I18n.t('m_class_types.online', locale: I18n.locale), I18n.t('m_class_types.both_online_offline', locale: I18n.locale)]) %>
+            <%= render 'zoom', booking_request: @booking_request %>
+          <% else %>
+            <%= render 'support', booking_request: @booking_request %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <% if @booking_request.m_class&.m_class_type&.type_name.in?([I18n.t('m_class_types.online', locale: I18n.locale), I18n.t('m_class_types.both_online_offline', locale: I18n.locale)]) %>
+    <div class='row gy-0 mb-6 mb-xl-12'>
+      <div class='col-md-6'>
+        <div class='card'>
+          <div class='card-body py-4'>
+            <div class='border-bottom border-2 mb-2'>
+              <h6 class='mt-3 mb-3'><strong><%= t('reservations.application') %> > <%= t('reservations.support') %></strong></h6>
+            </div>
+            <%= render 'support', booking_request: @booking_request %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+<% end %>

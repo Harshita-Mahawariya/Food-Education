@@ -1,0 +1,20 @@
+<%= render 'layout/shared/common_layout', title: t("admins.m_calendars.edit") do %>
+  <div class="card custom-card">
+    <div class="card-body py-4">
+      <div class="row">
+        <div class="d-flex justify-content-between align-items-center mb-4 p-3">
+        <%= render 'month_flatpickr', set_month: @set_month %>
+        </div>
+      </div>
+      <%= form_with(model: @m_calendar, url: admins_m_calendar_path(@m_calendar), method: :patch, data: { turbo: false }) do |f| %>
+        <%= turbo_frame_tag 'calendar_table_frame' do %>
+          <%= render 'calendar_table', calendar_listing: false, create_calendar: false, edit_calendar: true, m_users: @m_users, date_range: @date_range, calendar_data: @calendar_data %>
+        <% end %>
+      </div>
+    </div>
+    <div class="d-flex justify-content-end mt-5">
+      <%= link_to t('cancel'), admins_m_calendars_path(month: @set_month), class: "btn btn-light me-5", data: {disable_with: t('please_wait')} %>
+      <button type="submit" class="btn btn-primary"><%= t('submit') %></button>
+    </div>
+  <% end %>
+<% end %>

@@ -1,0 +1,73 @@
+<%= render layout: 'layout/shared/common_layout', locals: { title: @m_class.class_name } do %>
+  <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+    <%= render 'nav_tabs', edit: true %>
+    <!--begin::Tab Content-->
+    <div class="tab-content">
+      <!--begin::BasicInformation tab-->
+      <div id="kt_add_m_class" class="tab-pane fade show active bg-remove">
+        <div class="d-flex flex-column gap-7 gap-lg-10">
+          <div class="card card-flush py-4 min-h-500px">
+            <div class="card-body pt-0 fs-6 fw-semibold">
+              <%= render "layout/shared/field_row", collection: m_class_field_rows(@m_class) %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::BasicInformation tab-->
+      <!--begin::AttachmentUpload tab-->
+      <div id="kt_add_m_class_attachment" class="tab-pane fade bg-remove">
+        <div class="d-flex-flex-column gap-7 gap-lg-10">
+          <div class="card card-flush py-4 min-h-500px">
+            <!--begin::Card body-->
+            <div class="card-body pt-0">
+              <div class="image_class d-flex flex-wrap p-3">
+                <% if @m_class_attachments.present? %>
+                  <% @m_class_attachments.each do |attch| %>
+                    <div class="thumbnail me-3 mb-5">
+                      <% if attch.image? %>
+                        <%= image_tag(attch, width: 200, height: 200, class: 'border border-radius-15px') if attch.present? %>
+                      <% elsif attch.video? %>
+                        <%= video_tag url_for(attch), controls: true, width: "200", height: "200", class: "border border-radius-15px", type: attch.content_type do %>
+                          <%= t('m_classes.video_tag_not_support') %>
+                        <% end %>
+                      <% end %>
+                    </div>
+                  <% end %>
+                <% else %>
+                  <span class="text-muted"><%= t("m_classes.no_media_uploaded") %></span>
+                <% end %>
+              </div>
+            </div>
+            <!--end::Card body-->
+          </div>
+        </div>
+      </div>
+      <!--end::AttachmentUpload tab-->
+      <!--begin::Time Setting tab-->
+      <div id="kt_add_m_class_setting" class="tab-pane fade bg-remove">
+        <div class="d-flex flex-column gap-7 gap-lg-10">
+          <div class="card card-flush py-4 min-h-500px">
+            <!--begin::Card body-->
+            <div class="card-body pt-0">
+              <div class="row p-3">
+                <% meridian_collection.each do |meridian| %>
+                  <div class="col-md-6">
+                    <h2 class="mb-2"><%= t("m_classes.time_settings.meridian_time.#{meridian.downcase}") %></h2>
+                    <div class="fs-6 fw-semibold">
+                      <% @class_settings.select { |setting| setting.meridian_time == meridian }.each do |setting| %>
+                        <%= render 'layout/shared/field_row', collection: time_settings_collection(setting) %>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <!--end::Card body-->
+          </div>
+        </div>
+      </div>
+      <!--end::Time Setting tab-->
+    </div>
+    <!--end::Tab Content-->
+  </div>
+<% end %>

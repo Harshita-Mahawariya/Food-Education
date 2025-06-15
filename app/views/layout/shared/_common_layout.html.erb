@@ -1,0 +1,8 @@
+<% content_for :title do %>
+  <%= title %>
+<% end %>
+<% content_for :layout do %>
+  <%= yield %>
+<% end %>
+<!-- Render the default layout -->
+<%= render template: "#{Rails.configuration.settings.KT_THEME_LAYOUT_DIR}/default" %>

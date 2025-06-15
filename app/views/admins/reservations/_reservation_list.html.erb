@@ -1,0 +1,267 @@
+<turbo-frame id="reservations_list">
+  <div class="card">
+    <div class="card-body py-4">
+      <!-- Table Section -->
+      <% if reservations.empty? %>
+        <div class="text-center">
+          <%= t('reservations.no_reservations') %>
+        </div>
+      <% else %>
+        <div class="table-responsive">
+          <table id="reservations_table"
+          class="custom-table table table-sm table-hover align-middle table-row-color fs-6 gy-3 text-wrap">
+            <thead>
+              <tr class="text-start text-gray-400 fw-bold fs-7 text-uppercase gs-0 border-bottom border-dark">
+                <th><%= t('reservations.application_id') %></th>
+                <th><%= t('reservations.school_name') %></th>
+                <th><%= t('reservations.class_name') %></th>
+                <th><%= t('reservations.category') %></th>
+                <th><%= t('reservations.class_type') %></th>
+                <th class="w-140px"><%= t('reservations.application_creation_date') %></th>
+                <th><%= t('reservations.status') %></th>
+                <th class="text-end w-150px"><%= t('action') %></th>
+              </tr>
+            </thead>
+            <tbody class="text-gray-600 fw-semibold" data-controller="reservation-approval notes-modal store-edit">
+              <% reservations.each do |main_reservation| %>
+                <!-- Main Reservation Row (Harshita 19-02-2025)  -->
+                <tr>
+                  <td class="p-1"><%= main_reservation.booking_id %></td>
+                  <td><%= main_reservation.school_information&.school_name %></td>
+                  <td><%= main_reservation.m_class&.class_name %></td>
+                  <td><%= main_reservation.m_class&.m_category&.category_name %></td>
+                  <td><%= main_reservation.m_class&.m_class_type&.type_name %></td>
+                  <td><%= localized_date_format(main_reservation.created_at) %></td>
+                  <td><%= t("statuses.#{main_reservation.booking_request_status}") %></td>
+                  <!-- Call the booking status that will be updated by admin (Harshita 19-02-2025) -->
+                  <!-- Zoom icon is visible only if the class type is online & Both and if meeting_url is present (Moin 06-03-2025) -->
+                  <div data-controller="dropdown-menu">
+                    <td class="text-start">
+                      <% if main_reservation.m_class&.m_class_type&.type_name.in?([I18n.t('m_class_types.online', locale: I18n.locale), I18n.t('m_class_types.both_online_offline', locale: I18n.locale)]) %>
+                        <% if main_reservation.meeting_url.present? %>
+                          <a href="<%= main_reservation.meeting_url %>" target="_blank" rel="noopener noreferrer">
+                            <%= image_tag 'icn-zoom.svg', alt: 'Zoom Link', class: 'img-fluid d-inline-block' %>
+                          </a>
+                        <% end %>
+                      <% end %>
+                      <button class="border-0 p-0 bg-transparent" data-action="click->notes-modal#openModal"
+                        data-notes-modal-booking-id-value="<%= main_reservation.id %>"
+                        data-notes-modal-application-id-value="<%= main_reservation.booking_id %>"
+                        data-notes-modal-name-value="<%= main_reservation.school_information&.school_name || t('null_data') %>"
+                        data-notes-modal-memo-value="<%= main_reservation.memo %>"
+                        data-notes-modal-support-value="<%= main_reservation.support %>">
+                        <%= image_tag 'icn-note.svg', alt: 'Edit', class: 'img-fluid d-inline-block' %>
+                      </button>
+                      <!-- Dropdown Toggle Button -->
+                      <a href="#" class="btn btn-sm btn-light btn-active-light-primary show menu-dropdown" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <%= t('action') %>
+                      </a>
+                      <!-- Dropdown Menu -->
+                      <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">
+                        <!-- Menu item: Edit -->
+                        <div class="menu-item px-3">
+                          <%= link_to t('admins.reservations.edit'), edit_admins_reservation_path(main_reservation), class: "menu-link px-3", data: { turbo: false } %>
+                        </div>
+                        <!-- Menu item: Show -->
+                        <div class="menu-item px-3">
+                          <%= link_to t('admins.reservations.show'), admins_reservation_path(main_reservation), class: "menu-link px-3", data: { turbo: false } %>
+                        </div>
+                        <!-- Menu item: Feedback -->
+                        <% if main_reservation.feedback.present? %>
+                          <div class="menu-item px-3">
+                            <%= link_to t('admins.feedbacks.show'), admins_feedback_path(main_reservation&.feedback&.id), class: "menu-link px-3", data: { turbo: false } %>
+                          </div>
+                        <% end %>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+                <!-- Slot Bookings Table (Aligned with Reservation Table) (Harshita 19-02-2025) -->
+                <% if main_reservation.slot_bookings.any? %>
+                  <tr class="border-bottom border-dark">
+                    <!-- Empty column for spacing under 'Application ID' (Harshita 19-02-2025) -->
+                    <td></td>
+                    <td colspan="7">
+                      <div class="table-responsive">
+                        <table class="table table-sm">
+                          <thead class="text-gray-650 fw-bold border-bottom border-dark">
+                            <tr>
+                              <th class="w-70px"><%= t('reservations.total_num_of_classes') %></th>
+                              <th class="w-140px"><%= t('reservations.booking_date')%></th>
+                              <th class="w-110px"><%= t('reservations.slot_time') %></th>
+                              <th class="w-60px"><%= t('reservations.number_of_classes') %></th>
+                              <th class="w-150px"><%= t('reservations.status') %></th>
+                              <th><%= t('reservations.preliminary_meeting_date') %></th>
+                              <th class="w-110px"><%= t('reservations.store') %></th>
+                              <th class="w-110px"><%= t('reservations.contact_person') %></th>
+                              <th></th>
+                              <th></th>
+                              <th class="w-110px"></th>
+                            </tr>
+                          </thead>
+                          <tbody class="text-wrap">
+                            <% main_reservation.slot_bookings.group_by(&:priority).sort_by { |priority, _| priority }.each_with_index do |(priority, slots), index| %>
+                              <!-- Add Red Line Between Priority Groups -->
+                              <% if index > 0 %>
+                                <tr>
+                                  <td colspan="14" class="border-bottom border-danger"></td>
+                                </tr>
+                                <tr>
+                                  <td colspan="14"></td>
+                                </tr>
+                              <% end %>
+                              <% slots.each_with_index do |slot, slot_index| %>
+                                <tr>
+                                  <% if slot_index == 0 %>  <!-- Ensure it appears once per priority group -->
+                                    <td><strong><%= main_reservation.classes_count %></strong></td>
+                                  <% else %>
+                                    <td></td>
+                                  <% end %>
+                                  <td><%= localized_date_format(slot.booking_date) %></td>
+                                  <td><%= slot.start_time.strftime('%H:%M') + '~' + slot.end_time.strftime('%H:%M') %></td>
+                                  <td><%= slot.number_of_classes %></td>
+                                  <td><%= t("statuses.#{slot.slot_booking_status}") %></td>
+                                  <td><%= localized_date_format(slot.preliminary_date) %></td>
+                                  <td>
+                                    <% if main_reservation.store_information&.name.present? %>
+                                      <!-- If p tag data is present, show p first -->
+                                      <%= main_reservation.store_information&.name %>
+                                    <% end %>
+                                    <!-- Always show the a tag with the edit icon -->
+                                    <a class="edit-icon" data-controller="store-edit" data-action="click->store-edit#open"
+                                      data-store-edit-store-id="<%= main_reservation.store_information&.id || '' %>"
+                                      data-store-edit-store-names="<%= main_reservation.store_information&.name || '' %>"
+                                      data-store-edit-store-name="<%= main_reservation.store_information&.name || '' %>"
+                                      data-store-edit-store-code="<%= main_reservation.store_information&.code || '' %>"
+                                      data-store-edit-store-address="<%= main_reservation.store_information&.full_address || '' %>"
+                                      data-store-edit-application-id="<%= main_reservation.booking_id || '' %>"
+                                      data-store-edit-school-name="<%= main_reservation.school_information&.school_name || 'N/A' %>"
+                                      data-store-edit-schools-name="<%= main_reservation.school_information&.school_name || 'N/A' %>"
+                                      data-store-edit-status="<%= t("statuses.#{main_reservation.booking_request_status}") %>"
+                                      data-store-edit-class-name="<%= main_reservation.m_class&.class_name || 'N/A' %>"
+                                      data-store-edit-category="<%= main_reservation.m_class&.m_category&.category_name || 'N/A' %>"
+                                      data-store-edit-type="<%= main_reservation.m_class&.m_class_type&.type_name || 'N/A' %>"
+                                      data-store-edit-date="<%= main_reservation.created_at.strftime('%Y/%m/%d (%a)') %>"
+                                      data-store-edit-update-date="<%= main_reservation.updated_at.strftime('%Y/%m/%d (%a)') %>"
+                                      data-store-edit-class-count="<%= main_reservation.classes_count || 0 %>"
+                                      data-store-edit-student-count="<%= main_reservation.students_count || 0 %>"
+                                      data-store-edit-time-required="<%= main_reservation.m_class&.time_required || 'N/A' %>"
+                                      data-store-edit-slot-time="<%= slot&.slot_time || 'N/A' %>"
+                                      data-store-edit-slot-id="<%= slot.id %>"
+                                      data-store-edit-slot-bookings="<%= main_reservation.slot_bookings.to_json(only: [:id, :number_of_classes, :booking_date, :slot_time, :grade, :klass, :students_count]) %>"
+                                      data-turbo="false">
+                                      <%= image_tag('icn-edit.svg', alt: 'Edit') %>
+                                    </a>
+                                  </td>
+                                  <td>
+                                    <% user_names = user_names_for_slot(slot) %>
+                                    <% if user_names.present? %>
+                                      <!-- If p tag data is present, show p first -->
+                                      <%= user_names %>
+                                    <% end %>
+                                    <!-- Always show the a tag with the edit icon -->
+                                    <a class="edit-icon" data-controller="user-selection" data-action="click->user-selection#openModal"
+                                      data-user-selection-id-value="<%= main_reservation.id %>"
+                                      data-user-selection-application-id-value="<%= main_reservation.booking_id %>"
+                                      data-user-selection-date-value="<%= main_reservation.created_at.strftime('%Y/%m/%d (%a)') || t('null_data') %>"
+                                      data-user-selection-name-value="<%= main_reservation.school_information&.school_name || t('null_data') %>"
+                                      data-user-selection-user-school-value="<%= main_reservation.school_information&.school_name || t('null_data') %>"
+                                      data-user-selection-last-date-value="<%= main_reservation.updated_at.strftime('%Y/%m/%d (%a)') || t('null_data') %>"
+                                      data-user-selection-status-value="<%= t("statuses.#{main_reservation.booking_request_status}") %>"
+                                      data-user-selection-class-name-value="<%= main_reservation.m_class&.class_name || t('null_data') %>"
+                                      data-user-selection-category-name-value="<%= main_reservation.m_class&.m_category&.category_name || t('null_data') %>"
+                                      data-user-selection-class-type-value="<%= main_reservation.m_class&.m_class_type&.type_name || t('null_data') %>"
+                                      data-user-selection-class-duration-value="<%= main_reservation.m_class&.time_required || t('null_data') %>"
+                                      data-user-selection-total-number-of-class-value="<%= main_reservation.classes_count || t('null_data') %>"
+                                      data-user-selection-number-of-student-value="<%= main_reservation.students_count || t('null_data') %>"
+                                      data-user-selection-number-of-class-value="<%= slot.number_of_classes || t('null_data') %>"
+                                      data-user-selection-class-date-value="<%= slot.booking_date.strftime('%Y/%m/%d (%a)') || t('null_data') %>"
+                                      data-user-selection-class-time-value="<%= slot.start_time.strftime('%H:%M') + '~' + slot.end_time.strftime('%H:%M') || t('null_data') %>"
+                                      data-user-selection-grade-value="<%= slot.grade || t('null_data') %>"
+                                      data-user-selection-class-value="<%= slot.klass || t('null_data') %>"
+                                      data-user-selection-total-participants-value="<%= slot.students_count || t('null_data') %>"
+                                      data-user-selection-slot-status-value="<%= t("statuses.#{slot.slot_booking_status}") %>"
+                                      data-user-selection-person-in-charge-value="<%= UserAdmin.where(id: slot.user_admin_slot_bookings.pluck(:user_admin_id)).pluck(:id) %>"
+                                      data-user-selection-support-value="<%= main_reservation.support %>"
+                                      data-user-selection-slot-id-value="<%= slot.id %>"
+                                      data-turbo="false">
+                                      <%= image_tag('icn-edit.svg', alt: 'Edit') %>
+                                    </a>
+                                  </td>
+                                  <td>
+                                    <% if show_approval_button?(slot, main_reservation) %>
+                                      <div class="badge badge-light-info w-70px text-wrap">
+                                        <% if priority == 1 %>
+                                          <%= t('reservations.first_choice') %>
+                                        <% elsif priority == 2 %>
+                                          <%= t('reservations.second_choice') %>
+                                        <% end %>
+                                      </div>
+                                    <% end %>
+                                  </td>
+                                  <td>
+                                    <!-- Approval Button: Appears only for the first slot in each priority and if the conditions are met [Moin 18/03/2025] -->
+                                    <% if slot_index == 0 && show_approval_button?(slot, main_reservation) %>
+                                      <a class="btn btn-outline-secondary btn-sm w-70px" data-action="click->reservation-approval#openModal"
+                                        data-reservation-approval-id-value="<%= main_reservation.id %>"
+                                        data-reservation-approval-application-id-value="<%= main_reservation.booking_id %>"
+                                        data-reservation-approval-name-value="<%= main_reservation.school_information&.school_name || 'N/A' %>"
+                                        data-reservation-approval-class-value="<%= main_reservation.m_class&.class_name || 'N/A' %>"
+                                        data-reservation-approval-category-value="<%= main_reservation.m_class&.m_category&.category_name || 'N/A' %>"
+                                        data-reservation-approval-type-value="<%= main_reservation.m_class&.m_class_type&.type_name || 'N/A' %>"
+                                        data-reservation-approval-date-value="<%= main_reservation.created_at.strftime('%Y/%m/%d (%a)') %>"
+                                        data-reservation-approval-class-count-value="<%= main_reservation&.classes_count || 0 %>"
+                                        data-reservation-approval-student-count-value="<%= main_reservation&.students_count || 0 %>"
+                                        data-reservation-approval-slot-time="<%= slot&.slot_time || 'N/A' %>"
+                                        data-reservation-approval-duration-value="<%= main_reservation.m_class&.time_required || 'N/A' %>"
+                                        data-reservation-approval-attachment-url="<%= main_reservation.m_class&.m_category&.banner_image.present? ? url_for(main_reservation.m_class.m_category.banner_image) : '' %>"
+                                        data-reservation-approval-priority-value="<%= priority %>"
+                                        data-reservation-approval-slot-bookings-value="<%= slots.to_json(only: [:number_of_classes, :booking_date, :slot_time, :grade, :klass, :students_count, :panel, :meridian_time]) %>">
+                                        <%= t('status.approve') %>
+                                      </a>
+                                      <%= render "edit_store_modal", reservation: main_reservation %>
+                                    <% end %>
+                                  </td>
+                                  <td class="text-end w-150px">
+                                    <!-- Dropdown Toggle Button -->
+                                    <a href="#" class="btn btn-sm btn-light btn-flex btn-center btn-active-light-primary" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                      <%= t('action') %>
+                                      <i class="ki-duotone ki-down fs-5 ms-1"></i>
+                                    </a>
+                                    <!-- Dropdown Menu -->
+                                    <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-125px py-4" data-kt-menu="true">
+                                      <!-- Menu item: Edit -->
+                                      <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3">
+                                          <%= t('edit') %>
+                                        </a>
+                                      </div>
+                                      <!-- Menu item: Delete -->
+                                      <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3">
+                                          <%= t('delete') %>
+                                        </a>
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                              <% end %>
+                            <% end %>
+                          </tbody>
+                        </table>
+                      </div>
+                    </td>
+                  </tr>
+                <% end %>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </div>
+  </div>
+  <%= render "reservation_info_modal" %>
+  <%= render 'notes_modal'%>
+  <%= render "user_selection_modal" %>
+  <%= render "edit_store_modal" %>
+</turbo-frame>

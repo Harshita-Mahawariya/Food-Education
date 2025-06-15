@@ -1,0 +1,23 @@
+<div class='border-bottom border-2 mb-2'>
+  <h6 class='mt-3 mb-3'><strong><%= t('feedback.booking_info') %></strong></h6>
+</div>
+<% if slot_bookings.present? && slot_bookings.length == 2 %>
+  <div class="row">
+    <% slot_bookings.each_with_index do |slot, index| %>
+      <div class="col-md-6 mb-3 d-flex">
+        <div class="p-3 rounded flex-grow-1">
+          <h6><%= slot.priority == 1 ? t('feedback.first_choice') : t('feedback.second_choice') %></h6>
+          <%= reservation_detail(t('reservations.number_of_classes'), slot.number_of_classes || t('null_data')) %>
+          <%= reservation_detail(t('reservations.booking_date'), slot.booking_date.strftime("%Y/%m/%d (%a)") || t('null_data')) %>
+          <%= reservation_detail(t('reservations.class_time'), slot.start_time&.strftime('%H:%M') + '~' + slot.end_time&.strftime('%H:%M') || t('null_data')) %>
+          <%= reservation_detail(t('reservations.grade'), slot.grade || t('null_data')) %>
+          <%= reservation_detail(t('reservations.class'), slot.klass || t('null_data')) %>
+          <%= reservation_detail(t('reservations.total_nu_of_participating_students'), slot.students_count || t('null_data')) %>
+        </div>
+        <% if index == 0 %>
+          <div class="h-100 w-1"></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

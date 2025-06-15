@@ -1,0 +1,96 @@
+<div id="kt_app_header" class="app-header bg-dark sticky-top">
+  <!--begin::Header container-->
+  <div class="app-container container d-flex flex-stack bg-dark py-3">
+    <!--begin::Header wrapper-->
+    <div class="d-flex align-items-stretch justify-content-between flex-lg-grow-1 w-100" id="kt_app_header_wrapper">
+      <!--begin::Navbar-->
+      <div class="app-navbar flex-shrink-0 w-100 bg-dark align-items-center">
+        <!--begin::Left content with dropdown menu for selecting index-->
+        <%= link_to root_path, class: 'header-logo-link' do %>
+          <%= image_tag('logo_2.svg', class: 'header-logo  me-7') %>
+        <% end %>
+        <!-- Begin: Hover content with dropdown menu for selecting index -->
+        <div class="menu menu-rounded menu-column flex-row menu-lg-row my-lg-0 align-items-stretch px-2 px-lg-0 ms-5" id="kt_app_header_menu" data-kt-menu="true">
+          <div data-kt-menu-trigger="{default: 'click', lg: 'hover'} " data-kt-menu-placement="bottom-start" class="menu-item menu-here-bg menu-lg-down-accordion me-0 me-lg-3 position-relative">
+            <!-- Dashboard dropdown section -->
+            <div class="menu-link">
+              <span class="menu-title py-2"><%= t('master_list')%></span>
+            </div>
+            <!-- Dropdown content for Dashboard menu -->
+            <div class="menu-sub menu-sub-lg-down-accordion fw-bold menu-sub-lg-dropdown p-0 master-menu">
+              <div class="row menu-link min-w-400px">
+                <div class="col-6 col-lg-6">
+                  <div class="d-flex align-items-center ps-2 p-3 menu-link">
+                    <a href="<%= admins_m_categories_path %>" class=" menu-title text-black text-decoration-none text-hover-primary">
+                      <%= t('m_categories.list') %>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-6">
+                  <div class="d-flex align-items-center p-3">
+                    <a href="<%= admins_m_classes_path %>" class="menu-title menu-item text-black text-decoration-none text-hover-primary">
+                      <%= t('m_classes.list') %>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-6">
+                  <div class="d-flex align-items-center p-3">
+                    <a href="<%= admins_m_calendars_path %>" class="menu-title menu-item text-black text-decoration-none text-hover-primary">
+                      <%= t('admins.m_calendars.index_title') %>
+                    </a>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-6">
+                  <div class="d-flex align-items-center p-3">
+                    <a href="<%= admins_question_masters_path %>" class="menu-title menu-item text-black text-decoration-none text-hover-primary">
+                      <%= t('admins.question_masters.list') %>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Application Management (Styled Like Master List) -->
+          <div class="menu-item me-0 me-lg-3">
+            <%= link_to admins_reservations_path, class: "menu-link" do %>
+              <span class="menu-title py-2"><%= t('m_categories.application_management') %></span>
+            <% end %>
+          </div>
+        </div>
+        <!--end::Left content-->
+        <!--begin::Right content with user menu-->
+        <div class="d-flex align-items-center ms-auto position-relative">
+          <div class="app-navbar-item ms-1 ms-md-4" id="kt_header_user_menu_toggle">
+            <div class="cursor-pointer d-flex align-items-center" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
+              <%= image_tag('user_logo.png', alt: 'User Icon', class: 'rounded-3 user-avatar me-2 img-fluid', width: 35, height: 35) %>
+            </div>
+            <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px user-menu" data-kt-menu="true">
+              <div class="menu-item px-3">
+                <div class="menu-content d-flex align-items-center px-3">
+                  <div class="symbol symbol-50px me-5 p-2">
+                    <%= image_tag('user_logo.png', class: 'img-fluid') %>
+                  </div>
+                  <div class="d-flex flex-column">
+                    <div class="fw-bold d-flex align-items-center fs-5"><%= current_user_admin.fullname %></div>
+                    <a href="#" class="fw-semibold text-muted text-hover-primary fs-7"><%= current_user_admin.email %></a>
+                  </div>
+                </div>
+              </div>
+              <div class="separator my-2"></div>
+              <div class="menu-item px-5 my-1">
+                <a href="#" class="menu-link text-hover-primary px-5"><%= t('authentications.account_settings') %></a>
+              </div>
+              <div class="menu-item px-5">
+                <%= link_to t('authentications.signout'), destroy_user_admin_session_path, method: :delete, class: "menu-link text-hover-primary px-5" %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::Right content-->
+      </div>
+      <!--end::Navbar-->
+    </div>
+    <!--end::Header wrapper-->
+  </div>
+  <!--end::Header container-->
+</div>

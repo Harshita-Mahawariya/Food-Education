@@ -1,0 +1,5 @@
+<turbo-stream target="reservations_list" action="replace">
+  <template data-contorller="reservation-approval notes-modal user-selection dropdown-menu store-edit">
+    <%= render partial: "admins/reservations/reservation_list", formats: :html, locals: { reservations: @reservations } %>
+  </template>
+</turbo-stream>

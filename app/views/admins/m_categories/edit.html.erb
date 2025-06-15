@@ -1,0 +1,5 @@
+<%= render 'layout/shared/common_layout', title: t("m_categories.edit_category") do %>
+  <%= form_with( model: @m_category, url: @m_category.persisted? ? admins_m_category_path(@m_category) : admins_m_categories_path, method: @m_category.persisted? ? :patch : :post, local: true, html: { class: 'form-horizontal', id: 'category_form', data: { controller: "category-form-validation", category_form_validation_target: "form" } }) do |f| %>
+    <%= render 'form', f: f, m_category: @m_category %>
+  <% end %>
+<% end %>

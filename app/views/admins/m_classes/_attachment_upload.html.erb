@@ -1,0 +1,63 @@
+<div class="d-flex flex-column gap-7 gap-lg-10">
+  <div class="card card-flush py-4 min-h-500px">
+    <!--begin::Card header-->
+    <div class="card-header">
+      <div class="card-title">
+        <h2><%= t('tabs.attachment') %></h2>
+      </div>
+    </div>
+    <!--end::Card header-->
+    <!--begin::Card body-->
+    <div class="card-body pt-0">
+      <!--begin::Previously Attached attachments-->
+      <div class="image_class d-flex flex-wrap" data-controller="drag" data-drag-url="<%= sort_attachments_admins_m_classes_path %>">
+        <% m_class.m_class_attachments.where(deleted: false).order(:priority).each do |attch| %>
+          <div class="thumbnail me-3 mb-5 attch_ids" data-id="<%= attch.id %>">
+            <% if attch.image? %>
+              <%= image_tag(attch, width: 200, height: 200, class: 'border border-radius-15px') if attch.variant(:mobile).present? %>
+              <%= link_to delete_attachment_admins_m_classes_path(m_class.id, attch.blob_id), class: 'menu-link delete_row hide_a mt-2', data: { controller: "delete", action: "click->delete#delete" } do %>
+                <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+              <% end %>
+            <% elsif attch.video? %>
+              <%= video_tag url_for(attch), controls: true, width: "200", height: "200", class: "border border-radius-15px", type: attch.content_type do %>
+                Your browser does not support the video tag.
+              <% end %>
+              <%= link_to delete_attachment_admins_m_classes_path(m_class.id, attch.blob_id), class: 'menu-link delete_row hide_a mt-2', data: { controller: "delete", action: "click->delete#delete" } do %>
+                <i class="bi bi-x-circle-fill text-danger fs-1"></i>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <!--end::Previously Attached attachments-->
+      <!--begin::upload file form-->
+      <!--end::upload file form-->
+      <div class="row m-1 mb-5 mt-5">
+        <!--begin::DropZone-->
+        <div id="holder" for="m_class_m_class_attachments" class="dropzone" data-controller="drop-zone" data-action="click->drop-zone#click">
+          <%= f.file_field :m_class_attachments, multiple: true, class: "d-none", accept: "image/png, image/gif, image/jpeg, image/webp, video/mp4, video/mkv, video/avi, video/webm", data: { "drop-zone-target": "imageField", action: "change->drop-zone#change" } %>
+          <!--begin::Message-->
+          <div class="dz-message needsclick">
+            <!--begin::Icon-->
+            <i class="bi bi-file-earmark-arrow-up text-primary fs-3x"></i>
+            <!--end::Icon-->
+            <!--begin::Info-->
+            <div class="ms-4">
+              <h3 class="fs-5 fw-bold text-gray-900 mb-1"><%= t('m_classes.select_image_text') %></h3>
+              <div class="gallery mt-5" id="gallery" data-drop-zone-target="gallery"></div>
+            </div>
+            <!--end::Info-->
+          </div>
+          <!--end::Message-->
+          <div class="fv-plugins-message-container invalid-feedback d-none" id='image_error' data-drop-zone-target="errorMessage">
+            <div>少なくとも １ つの画像を選択してください。</div>
+          </div>
+        </div>
+        <!--end::DropZone-->
+      </div>
+      <div class="text-muted fs-7 mb-1">見やすくするために、１：１の比率の画像サイズをインポートしてください。<br>
+        例：１０００X１０００、１４００X１４００</div>
+    </div>
+    <!--end::Card body-->
+  </div>
+</div>

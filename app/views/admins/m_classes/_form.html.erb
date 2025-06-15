@@ -1,0 +1,46 @@
+<div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+  <%= render 'nav_tabs', edit: edit %>
+  <!--begin::Tab Content-->
+  <div class="tab-content">
+    <!--begin::BasicInformation form-->
+    <div id="kt_add_m_class" class="tab-pane fade show active bg-remove">
+      <%= form_with(model: m_class, url: m_class.persisted? ? admins_m_class_path(m_class) : admins_m_classes_path, method: m_class.persisted? ? :patch : :post, local: true, html: { class: 'form-horizontal', id: 'class_form', data: { controller: "m-class-form-validation", "m-class-form-validation-target": "form", edit_mode: m_class.persisted? } }) do |f| %>
+        <%= render "basic_information", f: f, m_class: m_class, categories: categories %>
+        <div class="col-md-12">
+          <div class="d-flex justify-content-end mt-5">
+            <%= link_to t('cancel'), admins_m_classes_path, class: 'btn btn-light me-5', data: {disable_with: t('please_wait')} %>
+            <%= f.submit t('submit'), class: 'btn btn-primary', id: 'submit_button', data: { action: "m-class-form-validation#validateBeforeSubmit", m_class_form_validation_target: "submitButton" } %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <!--end::BasicInformation form-->
+    <% if edit %>
+      <!--begin::ImageUpload form-->
+      <div id="kt_add_m_class_attachment" class="tab-pane fade bg-remove">
+        <%= form_with(model: m_class, url: admins_m_class_path(m_class), method: :patch, local: true, html: { class: "form-horizontal", id: "attachment_upload_form" }) do |f| %>
+          <%= render "attachment_upload", f: f, m_class: m_class %>
+          <div class="col-md-12">
+            <%= render 'layout/shared/form_submit_cancel', cancel_url: admins_m_class_path, f: f %>
+          </div>
+        <% end %>
+      </div>
+      <!--end::ImageUpload form-->
+      <!--begin::TimeSetting form-->
+      <div id="kt_add_m_class_setting" class="tab-pane fade bg-remove">
+        <!-- Time Setting Form -->
+        <%= form_with(model: m_class, url: admins_m_class_path(m_class), method: :patch, remote: false, html: { class: 'form-horizontal', id: 'time_setting_form', data: { controller: "timesetting", "timesetting-target": "form" } }) do |f| %>
+          <%= render "set_time", f: f, m_class: m_class %>
+          <div class="col-md-12">
+            <div class="d-flex justify-content-end mt-5">
+              <%= link_to t('cancel'), admins_m_classes_path, class: 'btn btn-light me-5' %>
+              <%= f.submit t('submit'), class: 'btn btn-primary', id: 'submit_button', data: { timesetting_target: "submitButton" } %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <!--end::TimeSetting form-->
+    <% end %>
+  </div>
+  <!--end::Tab content-->
+</div>

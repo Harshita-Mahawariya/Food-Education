@@ -1,0 +1,2 @@
+class ImportFileColumn < ApplicationRecord
+end

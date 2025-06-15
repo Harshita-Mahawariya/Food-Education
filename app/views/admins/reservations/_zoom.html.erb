@@ -1,0 +1,12 @@
+<%= form_with url: booking_request_edit_admins_reservations_path, method: :put, data: { turbo: false } do |f| %>
+  <div class="row p-3">
+    <div class="fv-row col-md-12">
+      <%= f.text_area :meeting_url, class: "form-control", placeholder: t("reservations.zoom_url"), value: booking_request.meeting_url, rows: 10 %>
+    </div>
+  </div>
+  <%= f.hidden_field :id, value: booking_request&.id %>
+  <div class='d-flex justify-content-end mt-5'>
+    <%= link_to t('cancel'), admins_reservations_path, class: 'btn btn-light me-5' %>
+    <%= f.submit t('reservations.update'), class: 'btn btn-primary', id: 'submit_button', data: { timesetting_target: 'submitButton' } %>
+  </div>
+<% end %>

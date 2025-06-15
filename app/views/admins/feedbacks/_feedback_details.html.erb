@@ -1,0 +1,54 @@
+<div class="row">
+  <div class="col-md-6">
+    <div class="form-group row p-3 fs-6">
+      <div class="col-md-9 text-muted">
+        <%= t('feedback.overall_satisfaction')%>
+      </div>
+      <div class="col-md-3">
+        <%= star_rating(feedback.overall_satisfaction_rating) %>
+      </div>
+    </div>
+    <div class="form-group row p-3 fs-6">
+      <div class="col-md-9 text-muted">
+        <%= t('feedback.student_interest')%>
+      </div>
+      <div class="col-md-3">
+        <%= feedback.student_interest_rating %>
+      </div>
+    </div>
+    <div class="form-group row p-3 fs-6">
+      <div class="col-md-9 text-muted">
+        <%= t('feedback.easy_to_understand')%>
+      </div>
+      <div class="col-md-3">
+        <%= feedback.easy_to_understand_rating %>
+      </div>
+    </div>
+    <div class="form-group row p-3 fs-6">
+      <div class="col-md-9 text-muted">
+        <%= t('feedback.allow_to_show')%>
+      </div>
+      <div class="col-md-3">
+        <%= feedback.allow_to_show ? t('yes') : t('no') %>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <%= form_with model: feedback, url: admins_feedback_path(feedback), method: :patch, local: true do |f| %>
+      <div class="form-group fv-row p-3 fs-6">
+        <%= f.label :opinion, t('feedback.opinion'), class: "fw-semibold mb-2" %>
+        <%= f.text_area :opinion, class: "form-control", rows: 5, placeholder: t('feedback.opinion'), maxlength: 500 %>
+      </div>
+      <div class="form-group fv-row p-3 fs-6">
+        <%= f.label :allow_admin_to_display, t('feedback.approve_display'), class: "fw-semibold mb-2" %>
+        <div class="form-check form-check-custom form-check-success form-check-solid">
+          <%= f.check_box :allow_admin_to_display, class: "form-check-input w-35px h-35px", readonly: feedback.allow_admin_to_display ? 'readonly' : nil %>
+        </div>
+      </div>
+      <div class="d-flex justify-content-end pt-3">
+        <%= link_to t('cancel'), admins_reservations_path, class: 'btn btn-light me-5' %>
+        <%= f.submit t('reservations.update'), class: 'btn btn-primary'%>
+      </div>
+    <% end %>
+  </div>
+</div>

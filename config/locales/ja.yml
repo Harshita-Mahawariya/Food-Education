@@ -1,0 +1,467 @@
+ja:
+  default_title: '食育予約'
+  home: 'ダッシュボード'
+  action: 'アクション'
+  new: '新規'
+  edit: '編集'
+  delete: '削除'
+  show: '詳細'
+  submit: '登録'
+  cancel: 'キャンセル'
+  back: '戻る'
+  yes_approve: 'はい、承認する'
+  updating: '更新中'
+  confirmation_of_delete: '削除してもよろしいですか？'
+  created_at: '作成日'
+  updated_at: '更新日'
+  select_chosen_options: '選択してください'
+  search: '検索'
+  status_no: 'いいえ'
+  status_yes: 'はい'
+  clear: 'クリア'
+  please_wait: 'しばらくお待ちください'
+  master_list: 'マスタ一覧'
+  null_data: "--------"
+  import: 'インポート/アップロード'
+  close: '閉じる'
+  edit_mode: '編集モード'
+  tabs:
+    class_information: '授業情報'
+    attachment: '添付ファイル'
+    attachment_upload: '添付ファイルのアップロード'
+    set_time: '時間設定'
+  actions:
+    new: '新規'
+    edit: '編集'
+    create: '作成'
+    update: '更新'
+    delete: '削除'
+  status:
+    published: '公開'
+    unpublished: '非公開'
+    approved: '承認済み'
+    approve: '承認する'
+    pending: '受付中'
+    in_progress: '進行中'
+    rejected: '拒否されました'
+  authentications:
+    account_settings: 'アカウント設定'
+    logout_confirmation: 'ログアウトしてもよろしいですか？'
+    signout: 'ログアウト'
+    do_signout: '正常にログアウトしました。'
+    welcome_to: 'ベルク食育申込みの管理画面へようこそ'
+    email: 'Eメール'
+    password: 'パスワード'
+    login: 'ログイン'
+    redirect_to_home_page: 'ホームページにリダイレクトする場合'
+    home_page: 'ホームページ'
+    system_error: 'システムエラーが発生しました。'
+    current_password: '現在のパスワード'
+  custom_error:
+    email:
+      blank: 'Eメールアドレスは必須です。'
+      invalid: 'Eメールアドレスが無効です。'
+    password:
+      blank: 'パスワードは必須です。'
+  devise:
+    sessions:
+      signed_in: '正常にログインしました。'
+      signed_out: '正常にログアウトしました。'
+      already_signed_out: 'すでにログアウトしています。'
+      failed_login: '無効なEメールまたはパスワードです。もう一度お試しください。'
+    failure:
+      unauthenticated: '認証に失敗しました。再度お試しください。'
+      invalid: '無効な資格情報です。'
+      role_failure: 'ログインに必要な権限がありません。'
+      user_admin:
+        not_found_in_database: '無効な資格情報です。'
+    flash_messages:
+      notice: '操作が正常に完了しました。'
+      success: '成功しました！操作が完了しました。'
+      error: 'リクエストの処理中にエラーが発生しました。'
+      alert: '警告: 問題が発生しました。'
+  dashboards:
+    tab_title: 'ダッシュボード'
+    index: 'ダッシュボード'
+  admins:
+    m_categories:
+      index: 'カテゴリ一覧'
+      new: 'カテゴリ登録'
+      show: 'カテゴリ詳細'
+      edit: 'カテゴリ編集'
+      update: 'カテゴリ更新'
+      delete: 'カテゴリ削除'
+      list: 'カテゴリ一覧'
+      edit_category: 'カテゴリ編集'
+      update_category: 'カテゴリ更新'
+      show_category: 'カテゴリ詳細'
+      delete_category: 'カテゴリ削除'
+      category_name: 'カテゴリ名'
+      category_priority: '優先度'
+      category_notes: '備考'
+    m_classes:
+      index: '授業一覧'
+      new: '授業登録'
+      edit: '授業編集'
+      show: '授業詳細'
+    question_masters:
+      index: '申込フォームまとめ'
+      index_title: '申込フォームまとめ'
+      list: '申込フォームまとめ'
+      question_content: '質問内容'
+      question_type: '質問の種類'
+      select_atleast_one_class: '最初に少なくとも1つのクラスを選択してください。'
+      successfully_updated: '正常に更新されました。'
+      not_found: '質問が見つかりません。'
+      update_failed: '更新に失敗しました。'
+    m_calendars:
+      index_title: 'カレンダー'
+      date: '日付'
+      day: 'MM/DD (曜日)'
+      am: 'AM'
+      pm: 'PM'
+      index: 'ダッシュボード'
+      create_data: '今月のデータを作成する'
+      success: 'カレンダーが正常に作成されました。'
+      update_success: 'カレンダーが正常に更新されました。'
+      new: '新規作成'
+      create: '作成'
+      edit: '編集'
+      download: 'ダウンロード'
+      file_blank: 'ファイルをアップロードしてください。'
+      invalid_format: '無効なファイル形式です。CSVファイルをアップロードしてください。'
+      invalid_encoding: '無効なファイルエンコーディングです。Shift JISエンコードされたCSVファイルをアップロードしてください。'
+      missing_headers: '必要なヘッダーが不足しています: %{missing_headers}'
+      import: 'カレンダーのインポート'
+      success: 'データアップロードができました。'
+      partial_success: '一部レコードがアップロードができました、一部レコードがエラーが発生しました。'
+      failed: 'データアップロード時エラーが発生しました。エラー内容をご確認ください。'
+      invalid_file: '有効なファイルをアップロードをお願いいたします。'
+      allow_empty_true: '◯'
+      allow_empty_false: '◎'
+    dashboard:
+      index: ダッシュボード
+    reservations:
+      index: '申込み一覧'
+      edit: '申込み編集'
+      show: '申込み表示'
+    feedbacks:
+      show: 'フィードバック'
+  m_classes:
+    index: '授業一覧'
+    new_form: '授業登録'
+    edit_form: '授業編集'
+    list: '授業一覧'
+    index_title: '授業一覧'
+    new_class: '新規授業'
+    edit_class: '授業編集'
+    show_class: '授業詳細'
+    delete_class: '授業削除'
+    class_number: '授業番号'
+    class_name: '授業名'
+    priority: '優先度'
+    m_category: 'カテゴリ'
+    m_category_name: 'カテゴリ名'
+    m_class_type: '授業タイプ'
+    time_required: '所要時間'
+    class_content: '授業内容'
+    detail_information_url: '詳細情報URL'
+    advance_meeting: '事前打合せ'
+    youtube_url: 'YOUTUBE URL'
+    person_in_charge: '担当者'
+    school_info_display: '学校確認ページその他の情報'
+    advance_meeting: '事前打ち合わせ'
+    youtube_url: 'ユーチューブのURL'
+    status: 'ステータス'
+    status_published: '公開'
+    status_unpublished: '非公開'
+    no_category: 'カテゴリなし'
+    are_you_sure: 'この授業を削除してもよろしいですか？'
+    notes_text: '文字数制限: 最大500文字'
+    one_person: '1人'
+    two_persons: '2人'
+    three_persons: '3人'
+    school_info_display_true: '表示'
+    school_info_display_false: '非表示'
+    upload_button: 'アップロード'
+    delete_image_message: 'クラスの添付ファイルが削除されました。'
+    not_delete_image_message: 'クラスの添付ファイルを削除できませんでした。'
+    select_image_text: 'ここに画像をドロップするか、クリックしてアップロードします。'
+    class_not_found: 'クラスが見つかりません。'
+    image_uploaded: '画像が正常にアップロードされました。'
+    image_upload: '画像のアップロード'
+    no_media_uploaded: 'まだメディアがアップロードされていません。'
+    video_tag_not_support: 'お使いのブラウザはvideoタグをサポートしていません。'
+    content_not_found: 'クラスが見つかりません。'
+    time_settings:
+      meridian_time:
+        am: 'AM'
+        pm: 'PM'
+      panel: '%{number} コマ'
+  m_class_types:
+    offline: '出前型'
+    online: 'オンライン型'
+    video: '動画'
+    both_online_offline: '出前型・オンライン型'
+  errors:
+    blank: 'を入力してください。'
+    invalid: 'が無効です。'
+    not_found: '見つかりません。'
+  flash:
+    created_successfully: '正常に作成されました'
+    updated_successfully: '正常に更新されました'
+    deleted_successfully: '正常に削除されました'
+    upload_error: 'データのアップロード中にエラーが発生しました。エラーの詳細を確認してください。%{flash_message}'
+    slot_booking:
+      class_limit_exceeded: "このスロットのクラス数の合計は、以下の値でなければなりません。 %{max_classes}."
+  m_categories:
+    index_title: 'カテゴリ一覧'
+    list: 'カテゴリ一覧'
+    are_you_sure: 'このカテゴリを削除してもよろしいですか？'
+    new_category: 'カテゴリ登録'
+    edit_category: 'カテゴリ編集'
+    show_category: 'カテゴリ詳細'
+    delete_category: 'カテゴリ削除'
+    category_code: 'カテゴリコード'
+    category_name: 'カテゴリ名'
+    subtitle: 'サブタイトル'
+    status: 'ステータス'
+    priority: '優先度'
+    banner_image: 'バナー画像'
+    other_comments: 'その他コメント'
+    other_contents: 'その他内容'
+    category_information: 'カテゴリ情報'
+    category_gift_information: 'カテゴリプレゼント情報'
+    other: 'その他情報'
+    category_list: 'カテゴリ一覧'
+    image_link: '画像リンク'
+    no_image: '画像なし'
+    publish: '公開'
+    not_publish: '非公開'
+    public: '公開'
+    private: '非公開'
+    application_management: '申込み管理'
+    content_not_found: 'カテゴリーが見つかりません。'
+    no_image: 'アップロードする画像が選択されていません。'
+  m_category_gift_info:
+    present_image: 'プレゼント画像'
+    present_contents: 'プレゼント内容'
+  question_type:
+    text_box_integer: 'テキストボックス（数値）'
+    text_box_text: 'テキストボックス（テキスト）'
+    radio: 'ラジオボタン'
+    check_box: 'チェックボックス'
+    dropdown: 'ドロップダウンメニュー'
+  activerecord:
+    models:
+      m_category: "カテゴリー"
+      m_category_gift_info: "カテゴリギフト情報"
+      m_class: "授業"
+    attributes:
+      m_category:
+        category_code: 'カテゴリコード'
+        subtitle: 'サブタイトル'
+        category_name: 'カテゴリ名'
+        banner_image: 'バナー画像'
+        priority: '優先度'
+      m_category_gift_info:
+        present_image: "プレゼント画像"
+      m_class:
+        class_number: "授業番号"
+        class_name: "授業名"
+        priority: "優先順位"
+        m_category_id: "カテゴリ"
+        m_class_type_id: "授業タイプ"
+        time_required: "所要時間"
+        class_content: "授業内容"
+        detail_information_url: "詳細情報URL"
+        person_in_charge: "担当者"
+        school_info_display: "学校確認ページ その他の情報"
+        status: "ステータス"
+    errors:
+      models:
+        m_class:
+          attributes:
+            class_number:
+              blank: "を入力してください"
+            class_name:
+              blank: "を入力してください"
+            priority:
+              blank: "を入力してください"
+            m_category_id:
+              blank: "を入力してください"
+            time_required:
+              blank: "を入力してください"
+            m_class_type_id:
+              blank: "を入力してください"
+            person_in_charge:
+              inclusion: "%{value} は無効な選択肢です"
+        m_category:
+          attributes:
+            category_code:
+              taken: "カテゴリコードは既に使用されています。"
+              blank: "を入力してください"
+            category_name:
+              taken: "カテゴリ名は既に使用されています。"
+              blank: "を入力してください"
+            banner_image:
+              banner_image_extension: "バナー画像は.png形式である必要があります。"
+              blank: "を入力してください"
+            subtitle:
+              taken: "カテゴリ名は既に使用されています。"
+              blank: "を入力してください"
+            priority:
+              greater_than: '優先順位は0より大きい数値でなければなりません'
+              taken: "はすでに使用されています"
+              blank: "を入力してください"
+        m_category_gift_info:
+          attributes:
+            present_image:
+              present_image_extension: "は.png拡張子でなければなりません"
+              invalid_format: "PNG画像でなければなりません"
+      messages:
+        blank: "を入力してください"
+        taken: "は既に使用されています。"
+        too_long: "は長すぎます。"
+        conjunction: " と "
+      format:
+        full_messages: '%{attribute} %{message}'
+        time_required:
+          blank: '時間を入力してください。'
+        m_category_id:
+          blank: 'カテゴリを選択してください。'
+        m_class_type_id:
+          blank: '授業タイプを選択してください。'
+        detail_information_url:
+          invalid: '詳細情報URLが無効です。'
+        m_category:
+          required: 'カテゴリは必須です。'
+        m_class_type:
+          required: '授業タイプは必須です。'
+  file_uploads:
+    import_button: 'インポート'
+    sample_file_link: 'サンプルファイルダウンロード'
+    file_upload_result: 'ファイルアップロード結果'
+    invalid_headers: 'ファイルヘッダーが無効です。 有効なヘッダーを含むファイルをアップロードしてください。'
+    empty_file: '空のファイルがアップロードされました。 データを含むファイルをアップロードしてください。'
+    invalid_file: '有効な Excel ファイルをアップロードしてください。'
+    empty_error: '%{column_name}が必須です。'
+    length_error: '%{column_name}の長さを確認してください (最大長: %{max_length}）。'
+    reference_not_found: '%{column_name}が正しく入力されていませんので、修正してください。'
+    invalid_value: '%{column_name}値は [%{values}] にする必要があります。'
+    invalid_user: '%{email} を持つユーザーはこの操作を実行できません。'
+    filename: 'ファイル名称'
+    uploaded_by: '管理者'
+    upload_time: '最終日時'
+    error_desc: 'エラー内容'
+    update_msg: 'データの更新に成功しました。'
+    insert_msg: 'データの挿入に成功しました。'
+    label_errors: 'エラー'
+  reservations:
+    application_id: '申込みID'
+    school_name: '学校名'
+    school_names: '学校(園)名'
+    class_name: '授業 番号/名'
+    category: 'カテゴリ'
+    class_type: '授業タイプ'
+    application_creation_date: '申込み作成日'
+    application_updation_date: '最終更新日'
+    store_selection: '店舗を選択'
+    store_address: '店舗の住所'
+    store_code: '店舗コード'
+    store_name: '店舗名'
+    status: 'ステータス'
+    school_info: '学校の情報'
+    class_info: '授業の情報'
+    duration: '所要時間'
+    total_num_of_classes: 'クラス数合計'
+    num_of_students: '学生数'
+    are_you_sure: "この申込みリクエストを承認してもよろしいですか?"
+    store: '店舗'
+    teacher: '担当者'
+    reservation_to: '申込み(TO)'
+    reservation_from: '申込み(FROM)'
+    reservation_status: '申込みステータス'
+    class_status: '授業ステータス'
+    preliminary_meeting_date_from: '事前打合せ日(FROM)'
+    preliminary_meeting_date_to: '事前打合せ日(TO)'
+    rearrangement: '並び変え'
+    booking_date: '実施日'
+    slot_time: '申込み時間'
+    number_of_classes: 'クラス数'
+    preliminary_meeting_date: '事前打合せ日'
+    contact_person: '担当者'
+    choices: '日時の選択肢'
+    application: '申込み'
+    postal_code: '郵便番号'
+    address: '住所'
+    school_phone_number: '学校の代表電話番号'
+    email: 'メール'
+    total_people: '総人数'
+    update: '更新'
+    preferred_date_and_time: '第希望の日時'
+    class_date: '授業日'
+    class_time: '授業時間'
+    grade: '学年'
+    class: 'クラス'
+    total_nu_of_participating_students: '参加児童の総人数'
+    memo: 'メモ'
+    zoom_url: 'ZOOM打ち合わせのURL'
+    support: 'サポート'
+    class_hours: '授業時間'
+    time_settings:
+      panel: '%{number} コマ目'
+    select_person_in_charge: '担当者を選択する'
+    last_updated_date: '最終更新日'
+    approved: '承認済み'
+    rejected: '拒否済み'
+    accepted: '受付中'
+    first_choice: '第1希望の日時'
+    second_choice: '第2希望の日時'
+    no_reservations: '予約が見つかりません'
+  weekdays: ['月', '火', '水', '木', '金', '土', '日']
+  day_of_month: '日'
+  feedback:
+    success: 'フィードバックが正常に更新されました。'
+    failure: "フィードバックの更新に失敗しました。"
+    title: "申請 > 学校情報"
+    school_name: "学校名"
+    post_code: "郵便番号"
+    address: "住所"
+    telephone_number: "電話番号"
+    email: "メール"
+    class_info: "申請 > クラス情報"
+    class_number_name: "クラス番号/名前"
+    category_name: "カテゴリー名"
+    time_required: "必要時間"
+    status: "ステータス"
+    class_name: "クラス名"
+    total_classes: "合計クラス数"
+    total_students: "合計生徒数"
+    booking_info: "申請 > 予約情報"
+    num_of_classes: "クラス数"
+    students_count: "生徒数"
+    created_at: "作成日"
+    slot_time: "スロット時間"
+    grade: "学年"
+    feedback_details: "申請 > フィードバックの詳細"
+    overall_satisfaction: "総合満足度"
+    student_interest: "授業内容は生徒に興味を持たせましたか？"
+    easy_to_understand: "授業内容は理解しやすかったですか？"
+    allow_to_show: "ベルクのホームページに入力情報を掲載してもよろしいですか？"
+    opinion: "その他のご意見・ご感想"
+    approve_display: "フロント画面に表示"
+    update_feedback: "フィードバックを更新"
+    first_choice: "第1希望の日時"
+    second_choice: "第2希望の日時"
+  statuses:
+    accepting: "受付中"
+    in_progress: "進行中"
+    waiting_for_feedback: "フィードバック待ち"
+    completed: "完了"
+    canceled: "キャンセル"
+    not_approved: '未承認'
+    waiting_for_prior_meeting: '事前打合せ待ち'
+    waiting_for_class: '授業待ち'
+    online: "オンライン型"
+    both: "出前型・オンライン型"

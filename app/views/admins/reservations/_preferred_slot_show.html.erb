@@ -1,0 +1,77 @@
+<div class="preferred-slot-wrapper">
+  <div class="preferred-slot-container">
+    <div class='border-bottom border-2 mb-2'>
+      <h6 class='mt-3 mb-3'>
+        <strong>
+          <%= t('reservations.application') %> > <%= t('reservations.preferred_date_and_time') %> 第<%= slot_index %>希望
+        </strong>
+      </h6>
+    </div>
+    <div class='row gy-0 mb-6 mb-xl-12'>
+      <div class='col-md-7 p-0'>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center date">
+            <!-- Month Navigation -->
+            <%= link_to image_tag('icn-arrow-left.svg', alt: 'Previous Month'), edit_admins_reservation_path(booking_requests, month: current_date.prev_month&.strftime('%Y-%m')), class: "month-nav" %>
+            <span class="fs-5"><%= current_date&.strftime('%Y年 %m月') %></span>
+            <%= link_to image_tag('icn-arrow-right2.svg', alt: 'Next Month'), edit_admins_reservation_path(booking_requests, month: current_date.next_month&.strftime('%Y-%m')), class: "month-nav" %>
+          </div>
+        </div>
+        <!-- Calendar -->
+        <div class="reservation-calendar p-0-md">
+          <div class="calendar-row">
+            <% localized_week_days.each do |day_name| %>
+              <div class="calendar-head">
+                <span><%= day_name %></span>
+              </div>
+            <% end %>
+          </div>
+          <div class="calendar-row align-items-center flex-wrap">
+            <% (current_date.beginning_of_month.beginning_of_week(:monday)..current_date.end_of_month.end_of_week(:monday)).each do |date| %>
+              <% slot_info = slot_counts[date] || { is_am: 0, is_pm: 0 } %>
+              <!-- Check if the date is selected in the current booking request -->
+              <% is_selected = booking_requests&.slot_bookings&.pluck(:booking_date)&.include?(date) %>
+              <!-- Check if the date is in the preloaded booked offline dates -->
+              <% booked_offline_class = booked_offline_dates.include?(date) %>
+              <!-- Apply 'selected' if it's a chosen date, otherwise mute it if it's an offline booked date -->
+              <div class="calendar-date <%= 'selected' if is_selected %> <%= 'muted' if (date.month != current_date.month || @muted_dates&.(date) || (booked_offline_class)) %>" data-date="<%= date %>">
+                <% if date.month != current_date.month %>
+                  <!-- Empty Box for Muted Dates (Next/Prev Month) -->
+                <% else %>
+                  <% if @muted_dates&.(date) || booked_offline_class %>
+                    <div class="d-flex flex-column justify-content-center align-items-center w-100 h-100">
+                      <div class="fs-6 fs-12-md p-1"><%= sanitize(localized_date_format(date)) %></div>
+                      <span class="text-muted fs-14-md">✕</span>
+                    </div>
+                  <% else %>
+                    <!-- Normal Content for Current Month -->
+                    <div class="fs-6 fs-12-md"><%= sanitize(localized_date_format(date)) %></div>
+                    <div class="d-flex justify-content-between p-1 w-100">
+                      <span class="fw-normal fs-12-md"><%= t('admins.m_calendars.am') %></span>
+                      <span class="fw-normal fs-12-md"><%= t('admins.m_calendars.pm') %></span>
+                    </div>
+                    <div class="d-flex justify-content-between p-1 w-100">
+                      <span class="<%= slot_info[:is_am] > 0 ? 'text-bold fs-14-md' : 'text-muted' %>">
+                        <%= slot_info[:is_am] > 0 ? slot_info[:is_am] : '✕' %>
+                      </span>
+                      <span class="<%= slot_info[:is_pm] > 0 ? 'text-bold fs-14-md' : 'text-muted' %>">
+                        <%= slot_info[:is_pm] > 0 ? slot_info[:is_pm] : '✕' %>
+                      </span>
+                    </div>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <div class='col-md-5 mt-8'>
+        <%= reservation_class_detail(t('reservations.class_date'), slot.booking_date.strftime("%Y/%m/%d (%a)"), t('reservations.class_time'), "#{slot.start_time.strftime('%H:%M')} - #{slot.end_time.strftime('%H:%M')}") %>
+        <%= reservation_class_detail(t('reservations.number_of_classes'), slot.number_of_classes, t('reservations.grade'), slot.grade) %>
+        <%= reservation_detail(t('reservations.class'), slot.klass) %>
+        <%= reservation_detail(t('reservations.total_nu_of_participating_students'), slot.students_count) %>
+        <%= reservation_detail(t('reservations.status'), slot.status) %>
+      </div>
+    </div>
+  </div>
+</div>

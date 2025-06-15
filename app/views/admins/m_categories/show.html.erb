@@ -1,0 +1,27 @@
+<%= render :layout => 'layout/shared/common_layout', :locals => { title: t('m_categories.show_category') } do %>
+  <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+    <div class="card card-flush py-4 min-h-500px">
+      <div class="card-body pt-0">
+        <div class="row p-3">
+          <h2 class="mb-2"><%= t("m_categories.category_information") %></h2>
+        </div>
+        <div class="card fs-6 fw-semibold">
+          <%= render "layout/shared/field_row", collection: m_category_field_rows(@m_category) %>
+        </div>
+        <div class="row p-3 mt-3">
+          <h2 class="mb-2"><%= t("m_categories.category_gift_information") %></h2>
+        </div>
+        <div class="card fs-6 fw-semibold overflow-hidden">
+          <%= render "layout/shared/field_row", collection: m_category_gift_info_field_rows(@m_category) %>
+        </div>
+        <div class="row p-3 mt-3">
+          <h2 class="mb-2"><%= t("m_categories.other") %></h2>
+        </div>
+        <div class="card fs-6 fw-semibold overflow-hidden">
+          <%= render "layout/shared/field_row", collection: other_contents(@m_category) %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% end %>

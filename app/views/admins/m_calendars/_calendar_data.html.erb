@@ -1,0 +1,17 @@
+<% calendar_data.each do |date, user_data| %>
+  <tr class="<%= date.saturday? || date.sunday? ? 'color-red' : 'color-inherit' %> border-bottom-solid-black">
+    <td class="p-1">
+      <!-- Calling application helper method to show the dates in locale language - Harshita (11/02/2025)-->
+      <%= localized_date_format(date) %>
+    </td>
+    <% m_users.each do |user| %>
+      <% user_calendar = user_data[user.id] %>
+      <td class="p-1 text-center">
+        <%= user_calendar&.dig(:is_am) ? "〇" : "✕" %>
+      </td>
+      <td class="p-1 text-center">
+        <%= user_calendar&.dig(:is_pm) ? "〇" : "✕" %>
+      </td>
+    <% end %>
+  </tr>
+<% end %>

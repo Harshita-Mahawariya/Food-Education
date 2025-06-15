@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%= javascript_importmap_tags %>
+    <title><%= content_for(:title) || I18n.t('default_title') %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <!-- Application Icons -->
+    <link rel="icon" type="image/x-icon" href="<%= asset_path('favicon.ico') %>">
+    <link rel="apple-touch-icon" href="<%= asset_path('favicon.ico') %>">
+    <!-- DataTables CSS from CDN -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+    <!-- Stylesheets -->
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  </head>
+  <body>
+    <!-- Yield main content -->
+    <%= yield %>
+    <%= javascript_include_tag 'application', type: 'module', 'data-turbo-track': 'reload' %>
+  </body>
+</html>

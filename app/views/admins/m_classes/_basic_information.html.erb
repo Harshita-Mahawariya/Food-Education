@@ -1,0 +1,87 @@
+<div class="d-flex flex-column gap-7 gap-lg-10">
+  <div class="card card-flush py-4">
+    <div class="card-body pt-0">
+      <div class="row p-3">
+        <div class="fv-row col-md-4">
+          <%= f.label :class_number, t("m_classes.class_number"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.number_field :class_number, value: m_class.class_number, class: "form-control", placeholder: t("m_classes.class_number"), data: { "m-class-form-validation-target": "class_number" }, min: 1, max: 999999 %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:class_number]) %></div>
+        </div>
+        <div class="fv-row col-md-8">
+          <%= f.label :class_name, t("m_classes.class_name"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.text_field :class_name, value: m_class.class_name, class: "form-control", placeholder: t("m_classes.class_name"), data: { "m-class-form-validation-target": "class_name" }, maxlength: 100 %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:class_name]) %></div>
+        </div>
+      </div>
+      <div class="row p-3">
+        <div class="fv-row col-md-4">
+          <%= f.label :priority, t("m_classes.priority"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.number_field :priority, value: m_class.priority, class: "form-control", placeholder: t("m_classes.priority"), data: {"m-class-form-validation-target": "priority"}, min: 1, max: 99 %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:priority]) %></div>
+        </div>
+        <div class="fv-row col-md-4">
+          <%= f.label :m_category_id, t("m_classes.m_category"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.select :m_category_id, categories&.map { |c| [c.category_name, c.id] }, { include_blank: false, selected: m_class.m_category_id }, { class: 'form-select', data: { "m-class-form-validation-target": "category", placeholder: t('m_classes.m_category_name'), control: 'select2', 'allow-clear': true } } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:m_category]) %></div>
+        </div>
+        <div class="fv-row col-md-4">
+          <%= f.label :class_type, t("m_classes.m_class_type"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.select :m_class_type_id, MClassType.all.map { |type| [type.type_name, type.id] }, { include_blank: false, selected: m_class.m_class_type_id }, { class: "form-select", data: { action: "change->m-class-form-validation#toggleYoutubeUrl", m_class_form_validation_target: "classType" } } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:m_class_type]) %></div>
+        </div>
+      </div>
+      <div class="row p-3">
+        <div class="fv-row col-md-12">
+          <%= f.label :detail_information_url, t("m_classes.detail_information_url"), class: "fw-semibold fs-6 mb-2" %>
+          <%= f.text_field :detail_information_url, value: m_class.detail_information_url, class: "form-control", placeholder: t("m_classes.detail_information_url"), data: { "m-class-form-validation-target": "detail_information_url" } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:detail_information_url]) %></div>
+        </div>
+      </div>
+      <div class="row p-3">
+        <div class="fv-row col-md-12">
+          <%= f.label :time_required, t("m_classes.time_required"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.text_field :time_required, value: m_class.time_required, class: "form-control", maxlength: 100, placeholder: t("m_classes.time_required"), data: { "m-class-form-validation-target": "time_required" } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:time_required]) %></div>
+        </div>
+      </div>
+      <div class="row p-3">
+        <div class="fv-row col-md-12">
+          <%= f.label :class_content, t("m_classes.class_content"), class: "required fw-semibold fs-6 mb-2" %>
+          <%= f.text_area :class_content, value: m_class.class_content, class: "form-control", rows: 5, placeholder: t("m_classes.class_content"), data: { "m-class-form-validation-target": "class_content" }, maxlength: 500 %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:class_content]) %></div>
+          <small class="text-muted position-absolute end-0 me-3"><%= t("m_classes.notes_text") %></small>
+        </div>
+      </div>
+      <div class="row p-3">
+        <div class="col-md-4">
+          <%= f.label :person_in_charge, t("m_classes.person_in_charge"), class: "fw-semibold fs-6 mb-2" %>
+          <%= f.select :person_in_charge, [[t("m_classes.one_person"), "1 person"], [t("m_classes.two_persons"), "2 persons"], [t("m_classes.three_persons"), "3 persons"]], { selected: m_class.person_in_charge || "1 person" }, { class: "form-select" } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:person_in_charge]) %></div>
+        </div>
+        <div class="col-md-4">
+          <%= f.label :status, t("m_classes.status"), class: "fw-semibold fs-6 mb-2" %>
+          <%= f.select :status, [[t("status.published"), true], [t("status.unpublished"), false]], { selected: m_class.status.nil? || m_class.status }, { class: "form-select" } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:status]) %></div>
+        </div>
+        <div class="col-md-4">
+          <%= f.label :school_info_display, t("m_classes.school_info_display"), class: "fw-semibold fs-6 mb-2" %>
+          <%= f.select :school_info_display, [[t("m_classes.school_info_display_true"), true], [t("m_classes.school_info_display_false"), false]], { selected: m_class.school_info_display.nil? || m_class.school_info_display }, { class: "form-select" } %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:school_info_display]) %></div>
+        </div>
+      </div>
+      <div class="row px-3">
+        <div class="col-md-4">
+          <%= f.label :advance_meeting, t("m_classes.advance_meeting"), class: "fw-semibold fs-6 mb-2" %>
+          <div class="form-check form-check-custom form-check-sucess form-check-solid">
+            <%= f.check_box :advance_meeting, class: "form-check-input w-35px h-35px", checked: m_class.advance_meeting %>
+          </div>
+        </div>
+        <div class="fv-row col-md-8 d-none" data-m-class-form-validation-target="youtubeField">
+          <%= f.label :youtube_url, t('m_classes.youtube_url'), class: "fw-semibold fs-6 mb-2" %>
+          <%= f.text_field :youtube_url, value: m_class.youtube_url, class: "form-control", name: "m_class[youtube_url]", data: { "m-class-form-validation-target": "youtubeUrl" }, placeholder: t("m_classes.youtube_url"), disabled: true %>
+          <div class="text-danger"><%= display_error_messages(m_class.errors, [:youtube_url]) %></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

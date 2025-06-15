@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" <%= print_html_attributes('html').html_safe %>>
+  <head>
+    <base href=""/>
+    <title><%= yield(:title) %> - Belc</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <meta charset="utf-8"/>
+  <meta name="description" content=""/>
+  <meta name="keywords" content=""/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="" />
+  <link rel="canonical" href=""/>
+  <meta name="turbo-cache-control" content="no-cache">
+  <%= stylesheet_link_tag "application", 'data-turbo-track': 'reload' %>
+  <% namespace = controller_path.split('/').first %>
+  <!-- javascript_importmap_tags -->
+  <%= include_favicon.html_safe %>
+  <!-- Fonts -->
+  <%= include_fonts.html_safe %>
+  <!-- Vendor Stylesheets -->
+  <% get_vendors('css').each do |path| %>
+    <%= stylesheet_link_tag path %>
+  <% end %>
+  <!-- Custom Stylesheets -->
+  <% custom_css_files.each do |path| %>
+    <%= stylesheet_link_tag path %>
+  <% end %>
+  <!-- Global Stylesheets Bundle -->
+  <% get_global_assets('css').each do |path| %>
+    <%= stylesheet_link_tag path %>
+  <% end %>
+</head>
+<body id="kt_app_body" <%= print_html_classes('body').html_safe %> <%= print_html_attributes('body').html_safe %> language="<%= I18n.locale.to_s %>">
+  <%= render "partials/theme-mode/init" %>
+  <!-- Yield the app content or default content -->
+  <%= content_for?(:app) ? yield(:app) : yield %>
+  <!-- Javascript -->
+  <script>
+    var hostUrl = "assets/";
+  </script>
+  <!-- Global Javascript Bundle -->
+  <% get_global_assets('js').each do |path| %>
+    <%= javascript_include_tag path %>
+  <% end %>
+  <!-- Vendor Javascript -->
+  <% get_vendors('js').each do |path| %>
+    <%= javascript_include_tag path %>
+  <% end %>
+  <!-- Custom Javascript -->
+  <% custom_js_files.each do |path| %>
+    <%= javascript_include_tag path %>
+  <% end %>
+  <%= turbo_frame_tag "remote_modal" %>
+  <!-- Flash Messages -->
+  <div id="flash">
+    <%= render 'layout/flash_messages', flash: flash if controller.controller_name != 'sessions' %>
+  </div>
+</body>
+</html>

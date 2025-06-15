@@ -1,0 +1,5 @@
+// Sassy
+// Custom bootstrap variables must be set or imported *before* bootstrap.
+@use "bootstrap" as *; // 'as *' makes all of Bootstrap's styles available
+@import"tinymce/skins/ui/oxide/skin.min.css";
+@import"tinymce/skins/ui/oxide/content.min.css";

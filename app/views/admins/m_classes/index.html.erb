@@ -1,0 +1,55 @@
+<%= render :layout => 'layout/shared/common_layout', :locals => { title: t('m_classes.index_title') } do %>
+  <div class="card custom-card">
+    <%= render 'layout/shared/card_header', new_page_path: new_admins_m_class_path %>
+    <div class="card-body py-4">
+      <!-- Table Section -->
+      <div class="table-responsive">
+        <table id="m_classes_table"
+          class="custom-table table table-sm table-hover align-middle table-row-dashed fs-6 gy-3"
+          data-controller="datatable" data-datatable-target="table">
+
+          <thead>
+            <tr class="text-start text-gray-400 fw-bold fs-7 text-uppercase gs-0">
+              <th><%= t('m_classes.class_number') %></th>
+              <th><%= t('m_classes.class_name') %></th>
+              <th><%= t('m_classes.m_class_type') %></th>
+              <th><%= t('m_classes.m_category') %></th>
+              <th><%= t('m_classes.status') %></th>
+              <th><%= t('m_classes.priority') %></th>
+              <th><%= t('action') %></th>
+            </tr>
+          </thead>
+
+          <tbody class="text-gray-600 fw-semibold">
+            <% @m_classes.each do |m_class| %>
+              <tr id="<%= dom_id(m_class) %>">
+                <td class="p-1"><%= m_class.class_number %></td>
+                <td><%= m_class.class_name %></td>
+                <td><%= m_class.m_class_type_type_name %></td>
+                <td><%= m_class.m_category_category_name %></td>
+                <td><%= m_class.status ? t('status.published') : t('status.unpublished') %></td>
+                <td><%= m_class.priority %></td>
+                <td class="text">
+                  <div class="d-flex">
+                    <!-- View Button -->
+                    <%= link_to admins_m_class_path(m_class), class: 'btn btn-sm btn-icon' do %>
+                      <i class="bi bi-eye"></i>
+                    <% end %>
+                    <!-- Edit Button -->
+                    <%= link_to edit_admins_m_class_path(m_class), class: 'btn btn-sm btn-icon' do %>
+                      <i class="bi bi-pencil-fill"></i>
+                    <% end %>
+                    <!-- Delete Button -->
+                    <%= button_to admins_m_class_path(m_class), method: :delete, class: 'btn btn-sm btn-icon menu-link px-3 delete-row', data: { controller: "sweet-alert", action: "click->sweet-alert#confirmDelete" } do %>
+                      <i class="bi bi-trash text-danger"></i>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+<% end %>

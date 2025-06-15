@@ -1,0 +1,10 @@
+<% collection.each do |field| %>
+  <div class="form-group row p-3">
+    <div class="col-md-2 text-muted">
+      <%= field[:label] %>
+    </div>
+    <div class="col-md-10">
+      <%= field[:value].presence || t('null_data')  %>
+    </div>
+  </div>
+<% end %>

@@ -1,0 +1,39 @@
+<%= render layout: 'layout/shared/common_layout', locals: { title: t('admins.question_masters.index_title') } do %>
+  <%= form_with url: map_questions_with_classes_admins_question_masters_path, local: true, data: { turbo: false }, method: :post, autocomplete: "off" do |f| %>
+    <div class="card min-h-600px">
+      <div class="card-body py-4">
+        <table id="question_masters_table" class="table table-sm table-hover align-middle table-row-dashboard table-layout-fixed fs-8 gy-3">
+          <thead class="border-bottom-solid-black-2px">
+            <tr class="text-start text-muted fs-7 text-uppercase gs-0">
+              <th class="w-20px">#</th>
+              <th class="w-275px"><%= I18n.t('admins.question_masters.question_content') %></th>
+              <% @m_classes.each do |m_class| %>
+                <th><%= m_class.class_name %></th>
+              <% end %>
+            </tr>
+          </thead>
+          <tbody class="text-gray-600">
+            <% @question_masters.each_with_index do |question_master, index| %>
+              <tr id="<%= dom_id(question_master) %>" class="border-bottom-solid-grey">
+                <%= f.hidden_field :id, value: question_master.id %>
+                <td class="p-1px"><%= index + 1 %></td>
+                <!-- Show question text in index - Harshita (11/02/2025)-->
+                <td><%= question_master.question_text %></td>
+                <% @m_classes.each do |m_class| %>
+                  <td>
+                    <div class="form-check form-check-custom me-10">
+                      <%= check_box_tag "question_masters[#{question_master.id}][m_class_ids][]", m_class.id, question_master.m_class_ids.include?(m_class.id), class: "form-check-input h-30px w-30px" %>
+                    </div>
+                  </td>
+                <% end %>
+                <%= hidden_field_tag "question_masters[#{question_master.id}][id]", question_master.id %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <!-- Submit button replacement according to project theme - Harshita (11/02/2025)-->
+    <%= render 'layout/shared/form_submit_cancel', cancel_url: admins_question_masters_path, f: f %>
+  <% end %>
+<% end %>

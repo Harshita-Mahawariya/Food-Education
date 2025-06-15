@@ -1,0 +1,467 @@
+en:
+  default_title: 'Shokuiku Admin'
+  home: 'Dashboard'
+  action: 'Action'
+  new: 'New'
+  edit: 'Editing'
+  delete: 'Deletion'
+  show: 'Details'
+  submit: 'Registration'
+  cancel: 'Cancel'
+  back: 'Return'
+  yes_approve: 'Yes, I approve'
+  updating: 'Updating'
+  confirmation_of_delete: 'Are you sure you want to delete it?'
+  created_at: 'Creation date'
+  updated_at: 'Update date'
+  select_chosen_options: 'Select Options'
+  search: 'Search'
+  status_no: 'No'
+  status_yes: 'Yes'
+  clear: 'Clear'
+  please_wait: 'Please wait...'
+  master_list: 'Master list'
+  null_data: "--------"
+  import: 'Import/Upload'
+  close: 'Close'
+  edit_mode: 'Edit Mode'
+  tabs:
+    class_information: 'Class Information'
+    attachment: "Attachment"
+    attachment_upload: 'Attachment Upload'
+    set_time: 'Time Setting'
+  actions:
+    new: 'New'
+    edit: 'Edit'
+    create: 'Create'
+    update: 'Update'
+    delete: 'Delete'
+  status:
+    published: 'Public'
+    unpublished: 'Private'
+    approved: 'Approved'
+    approve: 'Approve'
+    pending: 'Pending'
+    in_progress: 'In Progress'
+    rejected: 'Rejected'
+  authentications:
+    account_settings: 'Account Settings'
+    logout_confirmation: 'Are you sure you want to log out?'
+    signout: 'Logout'
+    do_signout: 'Logged out successfully.'
+    welcome_to: 'Welcome to the Belc SHOKUIKU administration page.'
+    email: 'Email'
+    password: 'Password'
+    login: 'Login'
+    redirect_to_home_page: 'To redirect to the home page'
+    home_page: 'Home Page'
+    system_error: 'A system error has occurred.'
+    current_password: 'Current Password'
+  custom_error:
+    email:
+      blank: 'Email address is required.'
+      invalid: 'Email address is invalid.'
+    password:
+      blank: 'Password is required.'
+  devise:
+    sessions:
+      signed_in: 'Successfully Signed In'
+      signed_out: 'Signed Out'
+      already_signed_out: 'Already Signed Out'
+      failed_login: 'Invalid email or password. Please try again.'
+    failure:
+      unauthenticated: 'Authentication failed. Please try again.'
+      invalid: 'Invalid credentials.'
+      role_failure: 'You do not have the correct permissions to log in.'
+      user_admin:
+        not_found_in_database: 'Invalid credentials.'
+    flash_messages:
+      notice: 'Your action was successful.'
+      success: 'Success! Action completed.'
+      error: 'There was an error processing your request.'
+      alert: 'Warning: Something went wrong.'
+  dashboards:
+    tab_title: 'Dashboard'
+    index: 'Dashboard'
+  admins:
+    m_categories:
+      index: 'Category List'
+      new: 'Register Category'
+      show: 'Category Details'
+      edit: 'Edit Category'
+      update: 'Update Category'
+      delete: 'Delete Category'
+      list: 'Category List'
+      edit_category: 'Edit Category'
+      update_category: 'Update Category'
+      show_category: 'Category Details'
+      delete_category: 'Delete Category'
+      category_name: 'Category Name'
+      category_priority: 'Priority'
+      category_notes: 'Notes'
+    m_classes:
+      index: 'Class List'
+      new: 'Class Registration'
+      edit: 'Edit Class'
+      show: 'Show Class'
+    question_masters:
+      index: 'Application form summary'
+      index_title: 'Application form summary'
+      list: 'Application form summary'
+      question_content: 'Question content'
+      question_type: 'Question Type'
+      select_atleast_one_class: 'Select at least one class first.'
+      successfully_updated: 'Successfully updated'
+      not_found: 'Question not found'
+      update_failed: 'Update failed'
+    m_calendars:
+      index_title: 'M Calendars'
+      date: 'Date'
+      day: 'MM/DD (Day)'
+      am: 'AM'
+      pm: 'PM'
+      index: 'Dashboard'
+      create_data: 'Create data for this month'
+      success: 'Calendar created successfully.'
+      update_success: 'Calendar successfully updated'
+      new: 'New'
+      create: 'Create'
+      edit: 'Edit'
+      download: 'Download'
+      file_blank: 'Please upload a file.'
+      invalid_format: 'Invalid file format. Please upload a CSV file.'
+      invalid_encoding: 'Invalid file encoding. Please upload a Shift JIS encoded CSV file.'
+      missing_headers: 'Missing required headers: %{missing_headers}'
+      import: 'Calendar Import'
+      success: 'Data upload is ready.'
+      partial_success: 'Some records could be uploaded, some records have errors.'
+      failed: 'An error occurred during data upload. Please check the error details.'
+      invalid_file: 'Please upload a valid excel file.'
+      allow_empty_true: '◯'
+      allow_empty_false: '◎'
+    dashboard:
+      index: Index
+    reservations:
+      index: 'Reservation List'
+      edit: 'Edit Reservation'
+      show: 'Show Reservation'
+    feedbacks:
+      show: 'Feedback'
+  m_classes:
+    index: 'Class List'
+    new_form: 'New Class'
+    edit_form: 'Edit Class'
+    list: 'List of Classes'
+    index_title: 'Classes'
+    new_class: 'New Class'
+    edit_class: 'Edit Class'
+    show_class: 'Show Class'
+    delete_class: 'Delete Class'
+    class_number: 'Class Number'
+    class_name: 'Class Name'
+    priority: 'Priority'
+    m_category: 'Category'
+    m_category_name: 'Category Name'
+    m_class_type: 'Class Type'
+    time_required: 'Time Required'
+    class_content: 'Class Content'
+    detail_information_url: 'Detail Information URL'
+    advance_meeting: 'Advance Meeting'
+    youtube_url: 'YOUTUBE URL'
+    person_in_charge: 'Person in Charge Required'
+    school_info_display: 'School Confirmation Page Other Information'
+    advance_meeting: 'Advance meeting'
+    youtube_url: 'Youtube URL'
+    status: 'Status'
+    status_published: 'Published'
+    status_unpublished: 'Unpublished'
+    no_category: 'No Category'
+    are_you_sure: 'Are you sure you want to delete this class?'
+    notes_text: 'Character length: max. 500'
+    one_person: '1 person'
+    two_persons: '2 persons'
+    three_persons: '3 persons'
+    school_info_display_true: 'Show'
+    school_info_display_false: 'Hide'
+    upload_button: 'Upload'
+    delete_image_message: 'The class attachment has been deleted.'
+    not_delete_image_message: 'The class attachment could not be deleted.'
+    select_image_text: 'Drop your image here or click to upload.'
+    class_not_found: 'Classes not Found.'
+    image_uploaded: 'Image uploaded successfully.'
+    image_upload: 'Image Upload'
+    no_media_uploaded: 'No media uploaded yet.'
+    video_tag_not_support: 'Your browser does not support the video tag.'
+    content_not_found: 'Content not found.'
+    time_settings:
+      meridian_time:
+        am: 'AM'
+        pm: 'PM'
+      panel: '%{number} Panel'
+  m_class_types:
+    offline: '出前型'
+    online: 'オンライン型'
+    video: '動画'
+    both_online_offline: '出前型・オンライン型'
+  errors:
+    blank: 'can not be blank'
+    invalid: 'is invalid'
+    not_found: 'Not found'
+  flash:
+    created_successfully: 'Created successfully'
+    updated_successfully: 'Updated successfully'
+    deleted_successfully: 'Deleted successfully'
+    slot_booking:
+      class_limit_exceeded: "Total number of classes for this slot must be less than or equal to %{max_classes}."
+    upload_error: 'An error occurred when uploading data. Please check the error details. %{flash_message}'
+  m_categories:
+    index_title: 'Category List'
+    list: 'Category List'
+    are_you_sure: 'Are you sure you want to delete this category?'
+    new_category: 'Category Registration'
+    edit_category: 'Edit Category'
+    show_category: 'Show Category'
+    delete_category: 'Delete Category'
+    category_code: 'Category Code'
+    category_name: 'Category Name'
+    subtitle: 'Subtitle'
+    status: 'Status'
+    priority: 'Priority'
+    banner_image: 'Banner Image'
+    other_comments: 'Other Comments'
+    other_contents: 'Other Contents'
+    category_information: 'Category Information'
+    category_gift_information: 'Category Gift Information'
+    other: 'Other Information'
+    category_list: 'Category List'
+    image_link: 'Image Link'
+    no_image: 'No Image'
+    publish: 'Publish'
+    not_publish: 'Not Publish'
+    public: 'Public'
+    private: 'Private'
+    application_management: 'Application Management'
+    content_not_found: 'Content not found.'
+    no_image: 'No image selected for uploading.'
+  m_category_gift_info:
+    present_image: 'Present Image'
+    present_contents: 'Present Contents'
+  question_type:
+    text_box_integer: 'Text Box (Number)'
+    text_box_text: 'Text Box (Text)'
+    radio: 'Radio Button'
+    check_box: 'Check Box'
+    dropdown: 'Drop Down'
+  activerecord:
+    models:
+      m_category: "Category"
+      m_category_gift_info: "Catgeory Gift Information"
+      m_class: "Class"
+      slot_booking: "Slot Booking"
+    attributes:
+      m_category:
+        category_code: 'Category Code'
+        subtitle: 'Subtitle'
+        category_name: 'Category Name'
+        banner_image: 'Banner Image'
+      m_category_gift_info:
+        present_image: "Present Image"
+      m_class:
+        class_number: "Class Number"
+        class_name: "Class Name"
+        priority: "Priority"
+        m_category_id: "Category Id"
+        m_class_type_id: "Class Type Id"
+        time_required: "Time Required"
+        class_content: "Clas Content"
+        detail_information_url: "Detail Information Url"
+        person_in_charge: "Person In Charge"
+        school_info_display: "School Information Display"
+        status: "Status"
+    errors:
+      models:
+        m_class:
+          attributes:
+            class_number:
+              blank: 'The field is blank'
+            class_name:
+              blank: "The field is blank"
+            priority:
+              blank: "The field is blank"
+            m_category_id:
+              blank: "The field is blank"
+            time_required:
+              blank: "The field is blank"
+            m_class_type_id:
+              blank: "The field is blank"
+            person_in_charge:
+              inclusion: "%{value} is an invalid choice"
+        m_category:
+          attributes:
+            category_code:
+              taken: 'has already been taken'
+              blank: "is blank"
+            category_name:
+              taken: 'has already been taken'
+              blank: "is blank"
+            banner_image:
+              banner_image_extension: 'must have a .png extension'
+              blank: "is blank"
+            subtitle:
+              taken: "has already been taken"
+              blank: "is blank"
+            priority:
+              greater_than: 'must be greater than 0'
+              taken: 'is already taken'
+              blank: "is blank"
+        m_category_gift_info:
+          attributes:
+            present_image:
+              present_image_extension: 'must have a .png extension'
+              invalid_format: "must be a PNG image"
+      messages:
+        blank: "is blank"
+        taken: 'has already been taken'
+        too_long: 'is too long'
+        conjunction: ' and '
+      format:
+        full_messages: '%{attribute} %{message}'
+        time_required:
+          blank: 'The field is blank'
+        m_category_id:
+          blank: 'The field is blank'
+        m_class_type_id:
+          blank: 'The field is blank'
+        detail_information_url:
+          invalid: 'The field is invalid'
+        m_category:
+          required: 'The field is required'
+        m_class_type:
+          required: 'The field is required'
+  file_uploads:
+    import_button: 'Import'
+    sample_file_link: 'Download sample files'
+    file_upload_result: 'File upload result'
+    invalid_headers: 'Invalid Excel header. Upload a file containing valid headers.'
+    empty_file: 'An empty file was uploaded. Please upload a file containing data.'
+    invalid_file: 'Please upload a valid Excel file.'
+    empty_error: '%{column_name} is required.'
+    length_error: 'Please check the length of %{column_name} (maximum length: %{max_length}).'
+    reference_not_found: 'Cannot find %{column_name}.'
+    invalid_value: 'The %{column_name} value must be [%{values}].'
+    invalid_user: 'Users with %{email} cannot perform this operation.'
+    filename: 'File Name'
+    uploaded_by: 'Administrator'
+    upload_time: 'Last date and time'
+    error_desc: 'Error Details'
+    update_msg: 'Data was successfully updated.'
+    insert_msg: 'Data was successfully inserted.'
+    label_errors: 'Errrors'
+  reservations:
+    application_id: 'Application ID'
+    school_name: 'School Name'
+    school_names: 'School Name'
+    class_name: 'Class Number/Name'
+    category: 'Category'
+    class_type: 'Class Type'
+    application_creation_date: 'Application Creation Date'
+    application_updation_date: 'Application Updation Date'
+    store_selection: 'Select Store'
+    store_address: 'Store Address'
+    store_code: 'Store Code'
+    store_name: 'Store Name'
+    status: 'Status'
+    school_info: 'School Information'
+    class_info: 'Class Information'
+    duration: 'Class Duration'
+    total_num_of_classes: 'Total Number of Classes'
+    num_of_students: 'Number of Students'
+    are_you_sure: "Are you sure you want to accept this application?"
+    store: 'Store'
+    teacher: 'Person In Charge'
+    reservation_to: 'Reservation(TO)'
+    reservation_from: 'Reservation(FROM)'
+    reservation_status: 'Reservation Status'
+    class_status: 'Class Status'
+    preliminary_meeting_date_from: 'Perliminary Meeting Date(FROM)'
+    preliminary_meeting_date_to: 'Perliminary Meeting Date(TO)'
+    rearrangement: 'Rearrangement'
+    booking_date: 'Booking Date'
+    slot_time: 'Booking time'
+    number_of_classes: 'Number of classes'
+    preliminary_meeting_date: 'Preliminary Meeting Date'
+    contact_person: 'Contact Person'
+    choices: 'Date and Time Choices'
+    application: 'Application'
+    postal_code: 'Postal Code'
+    address: 'Address'
+    school_phone_number: 'School Phone Number'
+    email: 'Email'
+    total_people: 'Total People'
+    update: 'Update'
+    preferred_date_and_time: 'Preferred Date & Time'
+    class_date: 'Class Date'
+    class_time: 'Class Time'
+    grade: 'Grade'
+    class: 'Class'
+    total_nu_of_participating_students: 'Total Number of Participants'
+    memo: 'Memo'
+    zoom_url: 'Zoom Meeting Url'
+    support: 'Support'
+    class_hours: 'Class Hours'
+    time_settings:
+      panel: '%{number} Panel'
+    select_person_in_charge: 'Select Person In Charge'
+    last_updated_date: 'Last updated date'
+    approved: 'Approved'
+    rejected: 'Rejected'
+    accepted: 'Accepted'
+    first_choice: '1st priority slot'
+    second_choice: '2nd priority slot'
+    no_reservations: 'Resevations not found'
+  weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  day_of_month: '日'
+  feedback:
+    success: "Feedback updated successfully."
+    failure: "Failed to update feedback."
+    title: "Application > School Information"
+    school_name: "School Name"
+    post_code: "Post Code"
+    address: "Address"
+    telephone_number: "Telephone Number"
+    email: "Email"
+    class_info: "Application > Class Information"
+    class_number_name: "Class Number/Name"
+    category_name: "Category Name"
+    time_required: "Time Required"
+    status: "Status"
+    class_name: "Class Name"
+    total_classes: "Total Classes"
+    total_students: "Total Students"
+    booking_info: "Application > Booking Information"
+    num_of_classes: "Number of Classes"
+    students_count: "Students Count"
+    created_at: "Created At"
+    slot_time: "Slot Time"
+    grade: "Grade"
+    feedback_details: "Application > Feedback Details"
+    overall_satisfaction: "Overall Satisfaction"
+    student_interest: "Did the content of the lesson interest the students?"
+    easy_to_understand: "Was the content of the lesson easy to understand?"
+    allow_to_show: "Is it okay if I post some of the information you enter on the Belk homepage?"
+    opinion: "Other opinions/impressions"
+    approve_display: "Display on front screen"
+    update_feedback: "Update Feedback"
+    first_choice: "First choice date and time"
+    second_choice: "Second choice date and time"
+  statuses:
+    accepting: "Accepting"
+    in_progress: "In-progress"
+    waiting_for_feedback: "Waiting for Feedback"
+    completed: "Completed"
+    canceled: "Cancelled"
+    not_approved: 'Not Approved'
+    waiting_for_prior_meeting: 'Waiting for Prior Meeeting'
+    waiting_for_class: 'Waiting for Class'
+    online: "online"
+    both: "both"

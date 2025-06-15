@@ -1,0 +1,29 @@
+<% content_for :app do %>
+
+  <!--begin::Root-->
+    <!--begin::Page-->
+      <%= render "/layout/partials/navbar-layout/navbar" %>
+      <%= render "#{Rails.configuration.settings.KT_THEME_LAYOUT_DIR}/partials/navbar-layout/header", m_class: @m_class, m_category: @m_category %>
+        <!--begin::Main-->
+        <div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+          <!--begin::Content wrapper-->
+          <div class="d-flex flex-column">
+            <!--begin::Content-->
+            <div id="kt_app_content" class="flex-column-fluid">
+              <!--begin::Content container-->
+              <div id="kt_app_content_container" class="app-container container">
+                <%= content_for?(:layout) ? yield(:layout) : yield %>
+              </div>
+              <!--end::Content container-->
+            </div>
+            <!--end::Content-->
+          </div>
+          <!--end::Content wrapper-->
+        </div>
+          <%= render "#{Rails.configuration.settings.KT_THEME_LAYOUT_DIR}/partials/navbar-layout/footer" %>
+        <!--end:::Main-->
+    <!--end::Page-->
+  <!--end::Root-->
+<% end %>
+
+<%= render template: "layout/master" %>

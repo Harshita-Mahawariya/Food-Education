@@ -1,0 +1,6 @@
+<div class="form-group row p-3">
+  <div class="col-md-12">
+    <%= f.label :other_contents, t("m_categories.other_contents"), class: "fw-semibold fs-6 mb-2" %>
+    <%= f.text_area :other_contents, id: "other_contents", class: "form-control", placeholder: t("m_categories.other_contents"), rows: 10, data: { controller: "tinymce" } %>
+  </div>
+</div>
