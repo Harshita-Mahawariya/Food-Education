@@ -114,7 +114,7 @@ group :development, :test do
   gem 'faker', '~> 3.5.1'
   gem 'rspec-rails', '~> 6.0'
   # Helps to create object for rspec
-  gem 'factory_bot_rails', '~> 6.4.4'
+  gem 'factory_bot_rails', '~> 6.5.1'
   # The CodeQualityCheck gem integrates code quality checks into Rails project using pre-commit hooks.
   gem 'code_quality_check', '~> 0.1.1'
 end
