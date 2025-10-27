@@ -77,7 +77,7 @@ group :test do
   gem 'capybara', '~> 3.40.0'
   gem 'database_cleaner-active_record', '~> 2.0'
   gem 'rails-controller-testing'
-  gem 'selenium-webdriver', '~> 4.27.0'
+  gem 'selenium-webdriver', '~> 4.38.0'
   gem 'shoulda-matchers', '~> 5.0'
   gem 'simplecov', '~> 0.22.0', require: false
 end
