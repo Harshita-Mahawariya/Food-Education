@@ -36,7 +36,7 @@ gem 'tzinfo-data', '~> 1.2024.2', platforms: %i[windows jruby]
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem 'solid_cable', '~> 3.0.0'
 gem 'solid_cache', '~> 1.0.6'
-gem 'solid_queue', '~> 1.1.0'
+gem 'solid_queue', '~> 1.2.4'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '~> 1.18.4', require: false
